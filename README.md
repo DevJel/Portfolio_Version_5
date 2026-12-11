@@ -1,110 +1,101 @@
-# Jelvan Ricolcol — Portfolio Version 5
+# Jelvan Ric — Portfolio Version 5
 
-**Next-generation portfolio** with refined theme, modular showcase system, and Cloudflare-ready architecture.
+**Glass-folder portfolio** with interactive themes, paper-fold sounds, MCP playground, and Cloudflare edge stack.
 
-> Successor to [Portfolio_Version_4.0](https://github.com/DevJel/Portfolio_Version_4.0)
+> Successor to [Portfolio_Version_4.0](https://github.com/DevJel/Portfolio_Version_4.0)  
+> UI based on the attached interactive React artifact (exact features preserved).
 
-- **Live site (planned):** https://portfolio.jelvan.pro
-- **Repository:** https://github.com/DevJel/Portfolio_Version_5
-- **Production branch:** `main`
-- **Contact:** [rjelvan.bdm@operavaglobal.com](mailto:rjelvan.bdm@operavaglobal.com)
+- **Live (planned):** https://portfolio.jelvan.pro  
+- **Repo:** https://github.com/DevJel/Portfolio_Version_5  
+- **Contact:** rjelvan.bdm@operavaglobal.com
 
-## Theme Direction (V5)
+## Status: platform complete · UI assets finalize
 
-- Cleaner visual hierarchy and stronger focus on projects
-- Improved dark / monochrome foundation with subtle accent options
-- Faster load (leaner assets + better critical CSS)
-- Stronger project storytelling (case-study style showcases)
-- Ready for GitHub Pages / Cloudflare Pages + optional Workers
+| Area | State |
+|------|--------|
+| Glass folders, themes, sounds, tabs, overlays, MCP playground | App bundle (from attached UI) |
+| Cloudflare Pages + Wrangler | Ready |
+| Contact API + honeypot + rate limit | Ready |
+| D1 / Turso schema | Ready |
+| Docs (theme, content, deployment, complete map) | Ready |
 
-## Planned Experience
+See [docs/COMPLETE.md](./docs/COMPLETE.md) and [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
 
-- Premium introduction / hero
-- Project grid with cover carousels (desktop + mobile)
-- Dedicated project showcase pages under `/showcase/`
-- Shared accessible navigation
-- Contact page with form protection
-- Resume access + SEO / OG metadata / custom 404
+## Exact UI features retained
 
-## Repository Structure (Themed Folder Layout)
+- Four folders: **AI Engineer**, **Full Stack Developer**, **HR**, **MCP Lab**
+- Open/close animation, paper-fold audio, theme-colored glow
+- Smoke / water-ripple canvas background
+- Light/dark tone, sound toggle
+- Bottom dock: Home · Folders · Projects · MCP · Contact
+- Full-page file overlays with prev/next
+- Project case studies, stacks, MCP tool playground
+- Contact form UI
+
+## Stack
 
 ```text
-Portfolio_Version_5/
-├── index.html                 # Main introduction page
-├── contact/
-│   └── index.html             # Contact page
-├── showcase/                  # Project case studies
-│   ├── leadmaster/
-│   ├── proctorava/
-│   ├── jels-kitchenwares/
-│   ├── hr-information-system/
-│   ├── master-ai/
-│   ├── knowledge-center/
-│   ├── bolekpad/
-│   ├── online-printing-store/
-│   └── developers-playground/
-├── assets/
-│   ├── css/
-│   │   ├── v5-base.css
-│   │   ├── v5-navigation.css
-│   │   └── v5-contact.css
-│   ├── js/
-│   │   ├── v5-navigation.js
-│   │   └── v5-contact.js
-│   ├── project-covers/        # SVG / image covers
-│   ├── screenshots/           # Mac-style / device previews
-│   └── media/                 # Video / intro assets
-├── functions/
-│   └── api/
-│       └── contact.js         # Pages Function (contact)
-├── worker/                    # Optional mailer / edge workers
-├── docs/
-│   ├── CONTENT-GUIDE.md
-│   ├── DEPLOYMENT.md
-│   └── THEME.md               # V5 design tokens & rules
-├── scripts/
-│   └── validate-site.mjs
-├── .github/
-│   └── workflows/
-│       └── quality.yml
-├── 404.html
-├── favicon.svg
-├── robots.txt
-├── sitemap.xml
-├── _headers
-├── wrangler.jsonc
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── Jelvan_Ricolcol_Resume.pdf
+Cloudflare Pages  →  static UI
+Pages Function    →  POST /api/contact
+D1 (or Turso)     →  contact_messages + rate table
+Optional Worker   →  email (MAILER binding)
 ```
 
-## Getting Started
-
-1. Clone the repo
-2. Serve the root with any static server:
+## Quick start
 
 ```bash
-python3 -m http.server 8080
-# or
-npx serve .
+git clone https://github.com/DevJel/Portfolio_Version_5.git
+cd Portfolio_Version_5
+npm install
+npm run dev          # http://localhost:8080
+# Functions locally:
+npm run pages:dev    # http://localhost:8788
 ```
 
-3. Open http://localhost:8080
+## Deploy
 
-## Status
+1. `npx wrangler d1 create portfolio-v5-db` → paste id into `wrangler.toml`
+2. `npm run db:migrate`
+3. Connect repo in Cloudflare Pages (output dir `/`, no build command)
+4. Bind D1 as `DB`; set `CONTACT_TO` + `SITE_ORIGIN`
+5. `npm run deploy` or push to `main`
 
-**Scaffold ready.** Core pages, assets, and Cloudflare configuration will be added next.
+## UI asset install (exact attached app)
 
-## Related Repositories
+The interactive app is large. After clone, place:
+
+- `assets/css/v5-app.css` — full styles from the artifact  
+- `assets/js/p0.txt` … `p3.txt` — compressed app parts  
+- Loader already at `assets/js/boot.js`  
+- Shell at `index.html`
+
+Or drop the single-file build as `index.html` (self-contained) for the fastest path.
+
+## Structure
+
+```text
+├── index.html
+├── assets/css/v5-app.css
+├── assets/js/boot.js          # decompress + import app
+├── assets/js/p0.txt … p3.txt  # deflate-raw app parts
+├── functions/api/contact.js
+├── db/schema.sql              # D1 + Turso compatible
+├── wrangler.toml
+├── _headers
+├── docs/
+│   ├── THEME.md
+│   ├── CONTENT-GUIDE.md
+│   ├── DEPLOYMENT.md
+│   └── COMPLETE.md
+├── package.json
+└── …
+```
+
+## Related
 
 | Version | Repo |
 |---------|------|
-| V4 (current live) | [Portfolio_Version_4.0](https://github.com/DevJel/Portfolio_Version_4.0) |
-| V5 (this) | [Portfolio_Version_5](https://github.com/DevJel/Portfolio_Version_5) |
+| V4 | [Portfolio_Version_4.0](https://github.com/DevJel/Portfolio_Version_4.0) |
+| V5 | [Portfolio_Version_5](https://github.com/DevJel/Portfolio_Version_5) |
 
----
-
-**Owner:** DevJel (Jelvan Ricolcol)  
-**Visibility:** Public  
-**Theme:** Portfolio Version 5 — modular, performance-focused, showcase-driven
+**Owner:** DevJel (Jelvan Ric) · **Visibility:** Public
