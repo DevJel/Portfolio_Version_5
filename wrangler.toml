@@ -1,19 +1,28 @@
-# Portfolio Version 5 — Cloudflare Pages + Functions
+# Portfolio Version 5 — Cloudflare Pages
+# Deploy in the SAME Cloudflare account as V4:
+#   V4 Pages project: jelvan-portfolio-introduction
+#   V4 live URL:      https://jelvan-portfolio-introduction.pages.dev/
+#
+# V5 Pages project name (create in that account):
+#   jelvan-portfolio-v5  →  https://jelvan-portfolio-v5.pages.dev/
+
 name = "jelvan-portfolio-v5"
 compatibility_date = "2024-11-01"
 pages_build_output_dir = "."
 
-# D1 (SQLite at the edge — Turso-compatible schema)
-[[d1_databases]]
-binding = "DB"
-database_name = "portfolio-v5-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# Optional D1 — create in the same account, then paste database_id:
+#   npx wrangler d1 create portfolio-v5-db
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "portfolio-v5-db"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"
 
-# Optional: service binding to a dedicated mailer Worker
+# Optional: mailer Worker in the same account (mirror of V4 pattern)
 # [[services]]
 # binding = "MAILER"
 # service = "jelvan-portfolio-v5-mailer"
 
 [vars]
 CONTACT_TO = "hello@work.jelvan.pro"
-SITE_ORIGIN = "https://portfolio.jelvan.pro"
+# Update after first deploy to your real Pages URL or custom domain:
+SITE_ORIGIN = "https://jelvan-portfolio-v5.pages.dev"
