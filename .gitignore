@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.package-lock.json
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Build / cache
+.cache/
+dist/
+.wrangler/
+.dev.vars
+
+# Logs
+*.log
+npm-debug.log*
