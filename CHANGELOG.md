@@ -1,13 +1,23 @@
 # Changelog — Portfolio Version 5
 
+## [5.2.0] — 2026-12-12
+
+### Added — detailed case studies
+- Long-form write-ups under `docs/case-studies/`:
+  - Multi-Agent CEO
+  - LeadMASTER
+  - JelHR System
+  - PROCTORAVA
+  - AI API Store Hub
+- Each study includes **context, problem, solution, outcomes, and honest boundaries**
+- `data/projects.json` expanded with structured `caseStudy` objects + `caseStudyDoc` links
+- Case studies index: `docs/case-studies/README.md`
+
 ## [5.1.0] — 2026-12-12
 
-### Added
-- Homepage intro: **"Hi, I'm JELVAN."** with the same Cloudinary introduction video as V4
-- Complete project catalog from real repositories (`data/projects.json`)
-- **Featured project:** IM THE CEO — Multi-Agent CEO (department AI agents, MCP governance, compliance, CEO gates)
-- Project cards: LeadMASTER, JelHR, PROCTORAVA, AI API Store Hub, App Watchtower, Jels Kitchenwares, Knowledge Center, BOLEKpad
-- Showcase note: `showcase/multi-agent-ceo/`
+- Homepage intro video (same as V4) + **Hi, I'm JELVAN.**
+- Featured Multi-Agent CEO + project catalog from live repos
 
-### Platform (from 5.0.0)
-- Cloudflare Pages + Wrangler, contact API, D1/Turso schema, security headers, docs
+## [5.0.0] — 2026-12-12
+
+- Cloudflare Pages, contact API, D1/Turso schema, Wrangler, docs scaffold
