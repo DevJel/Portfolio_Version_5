@@ -1,18 +1,13 @@
 # Changelog — Portfolio Version 5
 
-## [5.0.0] — 2026-12-12
+## [5.1.0] — 2026-12-12
 
 ### Added
-- Exact glass-folder portfolio UI conversion from attached React artifact
-  (folders, themes, paper-fold sounds, ripple canvas, tabs, overlays, MCP playground, contact UI)
-- `index.html` app shell + `assets/js/boot.js` loader
-- Cloudflare Pages + Wrangler configuration (`wrangler.toml`)
-- Pages Function `POST /api/contact` with honeypot, rate limit, CORS
-- D1 / Turso-compatible schema (`db/schema.sql`)
-- Security `_headers`, `robots.txt`, `sitemap.xml`, favicon
-- Docs: THEME, CONTENT-GUIDE, DEPLOYMENT, COMPLETE
-- `package.json` scripts: dev, pages:dev, deploy, db:migrate
+- Homepage intro: **"Hi, I'm JELVAN."** with the same Cloudinary introduction video as V4
+- Complete project catalog from real repositories (`data/projects.json`)
+- **Featured project:** IM THE CEO — Multi-Agent CEO (department AI agents, MCP governance, compliance, CEO gates)
+- Project cards: LeadMASTER, JelHR, PROCTORAVA, AI API Store Hub, App Watchtower, Jels Kitchenwares, Knowledge Center, BOLEKpad
+- Showcase note: `showcase/multi-agent-ceo/`
 
-### Notes
-- Full CSS + compressed JS parts should be placed under `assets/` for production (see README)
-- Set D1 `database_id` before remote migrate / deploy
+### Platform (from 5.0.0)
+- Cloudflare Pages + Wrangler, contact API, D1/Turso schema, security headers, docs
