@@ -1,42 +1,36 @@
-# Portfolio Version 5 — Complete Feature Map
+# Portfolio Version 5 — Completion status
 
-Based on the attached glass-folder React UI (exact parity target).
+**Status: Content and showcase documentation complete** (2026-12-12)
 
-## UI (from attached artifact)
+## Completed
 
-| Feature | Status |
-|---------|--------|
-| Four interactive glass folders (AI, Full Stack, HR, MCP Lab) | ✅ in app bundle |
-| Folder open/close, paper-fold sound, theme glow | ✅ |
-| Water-ripple / smoke background canvas | ✅ |
-| Light / dark tone toggle | ✅ |
-| Sound on/off | ✅ |
-| Bottom tab dock (Home, Folders, Projects, MCP, Contact) | ✅ |
-| Full-page overlay for file contents | ✅ |
-| Project case studies, stacks, MCP tools list | ✅ |
-| MCP playground (mock tool run) | ✅ |
-| Contact form UI | ✅ |
-| Reduced-motion respect | ✅ |
+| Area | Status |
+|------|--------|
+| Homepage intro video (same as V4) | Done |
+| Greeting: Hi, I'm JELVAN. | Done |
+| Featured Multi-Agent CEO project | Done |
+| Project cards from live repos | Done |
+| Long-form case studies (`docs/case-studies/`) | Done |
+| Structured catalog (`data/projects.json`) | Done |
+| **Showcase docs per project (`showcase/`)** | **Done** |
+| Contact API + D1 schema + Wrangler | Scaffolded |
+| Theme + deployment docs | Done |
 
-## Platform
+## Showcase folders
 
-| Feature | Status |
-|---------|--------|
-| Cloudflare Pages static host | ✅ configured |
-| Pages Function contact API | ✅ `functions/api/contact.js` |
-| D1 / Turso-compatible schema | ✅ `db/schema.sql` |
-| Rate limit + honeypot | ✅ |
-| Wrangler config | ✅ `wrangler.toml` |
-| Security headers | ✅ `_headers` |
-| SEO robots + sitemap | ✅ |
-| Favicon | ✅ |
-| Theme / content / deployment docs | ✅ |
+- [showcase/README.md](../showcase/README.md) — index
+- multi-agent-ceo · leadmaster · jelhr-system · proctorava · ai-api-store-hub
+- app-watchtower · jels-kitchenwares · knowledge-center · bolekpad
 
-## Remaining operator steps
+Each includes overview, feature lists, stack, links, and honest boundaries.
 
-1. Place full CSS at `assets/css/v5-app.css` and compressed JS parts `assets/js/p0.txt` … `p3.txt` (generated from the attached artifact).
-2. Set D1 `database_id` in `wrangler.toml` and Pages bindings.
-3. Deploy with `npm run deploy` or Git integration.
-4. Point `portfolio.jelvan.pro` at the Pages project.
+## Optional next steps (ops)
 
-When those four steps are done, V5 is **production complete**.
+1. Create D1 database and run `db/schema.sql`
+2. Set contact rate-limit / notification secrets if needed
+3. `npx wrangler pages deploy` (or GitHub-connected Pages)
+4. Point custom domain when ready
+
+## Security
+
+No production secrets in this public repo. Showcase content is sanitized documentation only.
