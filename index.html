@@ -3,50 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jelvan Ric — Portfolio Version 5. AI Engineer, Full Stack Developer, HR Tech. Glass folder portfolio with interactive themes and MCP playground.">
-  <meta name="theme-color" content="#faf9f6">
-  <title>Jelvan Ric — Portfolio V5</title>
+  <meta name="description" content="Hi, I'm JELVAN — AI Engineer, Full Stack Developer, HR Tech. Multi-agent CEO, LeadMASTER, JelHR, PROCTORAVA and more.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Jelvan Ricolcol — Portfolio V5</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Jelvan Ric — Portfolio V5">
-  <meta property="og:description" content="AI Engineer · Full Stack Developer · HR Tech Builder. Interactive glass-folder portfolio.">
+  <meta property="og:title" content="Hi, I'm JELVAN — Portfolio V5">
+  <meta property="og:description" content="AI Engineer · Full Stack · HR Tech. Multi-agent CEO platform and selected systems.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/assets/css/v5-app.css">
+  <style>
+    :root {
+      --bg: #0a0a0a; --surface: #141414; --surface-2: #1c1c1c;
+      --ink: #f5f5f5; --muted: #a3a3a3; --line: rgba(255,255,255,.12);
+      --accent: #e2482a; --accent-2: #22395e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); background: rgba(10,10,10,.85);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; }
+    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; }
+    .mark {
+      width: 2.25rem; height: 2.25rem; border-radius: .75rem;
+      display: grid; place-items: center; color: #fff; font-size: .85rem;
+      background: linear-gradient(135deg, #e2482a, #22395e);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .35rem .85rem; font-size: .85rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      border-radius: 999px; padding: .65rem 1.1rem; font-weight: 600; font-size: .875rem;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: #fff; color: #111; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .hero { padding: 2.5rem 0 1.5rem; }
+    .eyebrow {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+    }
+    h1 {
+      margin: .75rem 0 0; font-size: clamp(2.1rem, 6vw, 3.6rem);
+      line-height: 1.05; letter-spacing: -.03em; font-weight: 700;
+    }
+    h1 span { color: var(--accent); }
+    .lead { margin: 1rem 0 0; max-width: 38rem; color: var(--muted); font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .chip {
+      border: 1px solid var(--line); border-radius: 999px; padding: .35rem .75rem;
+      font-size: .75rem; background: var(--surface);
+    }
+    .video-block { margin-top: 2rem; }
+    .video-frame {
+      border-radius: 18px; overflow: hidden; border: 1px solid #000;
+      background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.45);
+    }
+    .video-frame video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #000; }
+    .section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    .section h2 {
+      margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em;
+    }
+    .section p.sub { margin: .5rem 0 0; color: var(--muted); max-width: 36rem; }
+    .grid {
+      display: grid; gap: 1rem; margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: .65rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); }
+    .card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, #1a1210, #141418 55%, #10141c);
+      border-color: rgba(226,72,42,.35);
+    }
+    .card .tag { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
+    .stack { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .stack span {
+      font-size: .7rem; padding: .2rem .5rem; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted);
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+    .card-actions a { font-size: .8rem; font-weight: 600; color: #fff; opacity: .9; }
+    .card-actions a:hover { opacity: 1; text-decoration: underline; }
+    details.case {
+      margin-top: .5rem; border-top: 1px solid var(--line); padding-top: .75rem; font-size: .85rem; color: var(--muted);
+    }
+    details.case summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+    details.case ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+    footer {
+      border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .85rem;
+    }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/assets/js/boot.js"></script>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="mark">JR</span>
+        <span>Jelvan · V5</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#intro">Intro</a>
+        <a href="#projects">Projects</a>
+        <a href="#ceo">Multi-Agent CEO</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Hire me</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="intro">
+      <p class="eyebrow">Portfolio Version 5 · Introduction</p>
+      <h1>Hi, I'm <span>JELVAN</span>.</h1>
+      <p class="lead">
+        AI Engineer · Full Stack Developer · HR Tech Builder.
+        I ship systems teams actually run — multi-agent CEO platforms, email workspaces,
+        HRIS, LMS, and Cloudflare-native products.
+      </p>
+      <div class="chips">
+        <span class="chip">Philippines · Remote</span>
+        <span class="chip">Cloudflare · MCP · SES</span>
+        <span class="chip">Available for select projects</span>
+      </div>
+
+      <div class="video-block">
+        <p class="eyebrow" style="margin-bottom:.65rem">Introduction video</p>
+        <div class="video-frame">
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            aria-label="Jelvan Ricolcol introduction video"
+            src="https://res.cloudinary.com/skaugt7q/video/upload/v1794463207/Introduction%20Video.mov"
+          ></video>
+        </div>
+        <p id="video-error" hidden style="margin-top:.75rem;color:#fca5a5;font-size:.875rem">
+          The video could not load. Please check your connection or open the file directly.
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects from the repositories</h2>
+      <p class="sub">Content is drawn from the live GitHub repos — including the Multi-Agent CEO platform as a featured system.</p>
+
+      <div class="grid" id="project-grid">
+        <!-- Featured: Multi-Agent CEO -->
+        <article class="card featured" id="ceo">
+          <p class="tag">Featured · AI / MCP · Multi-Agent</p>
+          <h3>IM THE CEO — Multi-Agent CEO</h3>
+          <p>
+            Multi-agent orchestration with dedicated AI agent workers for every department —
+            executive control, compliance, daily branded reports, and CEO decision gates.
+            Department agents load the Golden Rule policy stack before acting; high-risk actions
+            (including termination) require recorded CEO approval.
+          </p>
+          <div class="stack">
+            <span>TypeScript</span><span>MCP</span><span>Cloudflare Workers</span>
+            <span>Turso</span><span>Department Agents</span>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/IM_THE_CEO_MCP" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/DevJel/CEO_DASHBOARD-" target="_blank" rel="noopener">CEO Dashboard</a>
+          </div>
+          <details class="case">
+            <summary>Case study</summary>
+            <p><strong>Problem —</strong> Companies need consistent governance across AI agents: branding, approvals, reporting chain, and high-risk decision rules.</p>
+            <p><strong>Solution —</strong> Authoritative MCP service: org chart, department charters, daily report workflow, Philippine compliance tools, CEO email handler path.</p>
+            <p><strong>Outcome —</strong> Department → GM → Auditor → CEO daily executive report chain with compliance and legal decision gates.</p>
+            <ul>
+              <li>AI agents per department with charters</li>
+              <li>Mandatory end-of-day branded reporting</li>
+              <li>Compliance (BIR, SSS, PhilHealth, Pag-IBIG, SEC, DOLE, NPC)</li>
+              <li>High-risk legal decisions require CEO approval</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="card">
+          <p class="tag">Email / AI</p>
+          <h3>LeadMASTER</h3>
+          <p>Email workspace and developer API — inbox, compose, account-scoped keys, webhooks, SES delivery events, and AI reply suggestions.</p>
+          <div class="stack"><span>Workers</span><span>D1</span><span>R2</span><span>SES</span><span>Workers AI</span></div>
+          <div class="card-actions">
+            <a href="https://leadmaster.jelvan.pro" target="_blank" rel="noopener">Live</a>
+            <a href="https://github.com/DevJel/LeadMASTER" target="_blank" rel="noopener">Repo</a>
+          </div>
+          <details class="case">
+            <summary>Case study</summary>
+            <p><strong>Problem —</strong> Controlled outbound/inbound email with developer APIs and human-reviewed AI assistance.</p>
+            <p><strong>Solution —</strong> Dedicated domain, SES queue, inbound Worker, SNS events, Workers AI drafts.</p>
+            <p><strong>Outcome —</strong> Production at leadmaster.jelvan.pro with API, webhooks, and daily reporter.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <p class="tag">HR · Multi-tenant</p>
+          <h3>JelHR System</h3>
+          <p>Multi-tenant HRIS: recruitment, onboarding, time tracking, documents, e-signatures, and AI-assisted HR workflows on Cloudflare.</p>
+          <div class="stack"><span>Pages</span><span>D1</span><span>R2</span><span>Workers AI</span><span>SES</span></div>
+          <div class="card-actions">
+            <a href="https://jelhr-system-213.pages.dev" target="_blank" rel="noopener">Live</a>
+            <a href="https://github.com/DevJel/jelhr-system" target="_blank" rel="noopener">Repo</a>
+          </div>
+          <details class="case">
+            <summary>Case study</summary>
+            <p><strong>Problem —</strong> One system for hiring through offboarding with real tenant isolation.</p>
+            <p><strong>Solution —</strong> Pages Functions + D1 system of record, R2 private files, internal mailer.</p>
+            <p><strong>Outcome —</strong> Deployed HRIS with auth, careers APIs, time/onboarding workflows.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <p class="tag">LMS · Assessments</p>
+          <h3>PROCTORAVA</h3>
+          <p>Learning management, proctored assessments, and verified credentials — twelve first-party assessments and multi-org marketplace model.</p>
+          <div class="stack"><span>Pages</span><span>Workers</span><span>D1</span><span>SES</span></div>
+          <div class="card-actions">
+            <a href="https://proctorava.pages.dev" target="_blank" rel="noopener">Live</a>
+            <a href="https://github.com/DevJel/Proctorava" target="_blank" rel="noopener">Repo</a>
+          </div>
+          <details class="case">
+            <summary>Case study</summary>
+            <p><strong>Problem —</strong> Controlled assessments and credentials without losing catalog ownership.</p>
+            <p><strong>Solution —</strong> Pages LMS + Worker OTP auth, guest practice vs official proctored path.</p>
+            <p><strong>Outcome —</strong> Live catalog at proctorava.pages.dev.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <p class="tag">AI Platform · Billing</p>
+          <h3>AI API Store Hub</h3>
+          <p>Multi-tenant AI API store with prepaid wallets, API keys, PayMongo checkout, and metered Workers AI via AI Gateway.</p>
+          <div class="stack"><span>Workers AI</span><span>AI Gateway</span><span>D1</span><span>PayMongo</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/ai-api-store-hub" target="_blank" rel="noopener">Repo</a>
+          </div>
+          <details class="case">
+            <summary>Case study</summary>
+            <p><strong>Problem —</strong> Sell and meter AI API access with prepaid balance and clear margin accounting.</p>
+            <p><strong>Solution —</strong> Console for keys/wallets, PayMongo webhooks, 30% gross-margin pricing.</p>
+            <p><strong>Outcome —</strong> Platform model with admin audit and revenue allocation records.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <p class="tag">Monitoring</p>
+          <h3>App Watchtower</h3>
+          <p>Cloudflare-first application and API monitoring architecture with security plan and optional AI monitoring.</p>
+          <div class="stack"><span>TypeScript</span><span>Cloudflare</span><span>GitHub</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/app-watchtower" target="_blank" rel="noopener">Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="tag">E-commerce</p>
+          <h3>Jels Kitchenwares</h3>
+          <p>Online storefront for kitchenwares — product presentation and commerce flow foundation.</p>
+          <div class="stack"><span>HTML</span><span>Storefront</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/jelsketchenwares" target="_blank" rel="noopener">Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="tag">Knowledge</p>
+          <h3>Knowledge Center</h3>
+          <p>Work and web development reference hub — structured knowledge for delivery teams.</p>
+          <div class="stack"><span>HTML</span><span>Docs</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/knowledge-center-system" target="_blank" rel="noopener">Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="tag">Productivity</p>
+          <h3>BOLEKpad</h3>
+          <p>Personal workspace application — notes and productivity surface for focused work.</p>
+          <div class="stack"><span>TypeScript</span></div>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/Bolekpad" target="_blank" rel="noopener">Repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let’s build something useful</h2>
+      <p class="sub">Tell me the goal, audience, and deadline. I reply with a plan — not a pitch.</p>
+      <div class="chips" style="margin-top:1.25rem">
+        <span class="chip">rjelvan.bdm@operavaglobal.com</span>
+        <span class="chip">Remote · Worldwide</span>
+      </div>
+      <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.65rem">
+        <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Email Jelvan</a>
+        <a class="btn btn-ghost" href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="/data/projects.json">projects.json</a>
+      </div>
+      <p style="margin-top:1rem;font-size:.8rem;color:var(--muted)">
+        Production contact API: <code>POST /api/contact</code> (D1/Turso + honeypot). See docs/DEPLOYMENT.md.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <span>© Jelvan Ricolcol — Portfolio Version 5</span>
+      <span>Intro video from V4 · Projects from live repositories</span>
+    </div>
+  </footer>
+
   <script>
-  (function () {
-    function m(a) {
-      var h = a.getAttribute("href");
-      if (!h) return;
-      try {
-        var u = new URL(h, document.baseURI);
-        if (
-          ((u.protocol === "http:" || u.protocol === "https:") && u.host !== location.host) ||
-          u.protocol === "mailto:" ||
-          u.protocol === "tel:" ||
-          u.protocol === "sms:"
-        ) {
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-        }
-      } catch (e) {}
-    }
-    function s() {
-      document.querySelectorAll("a[href]").forEach(m);
-    }
-    if (document.readyState !== "loading") s();
-    else document.addEventListener("DOMContentLoaded", s);
-    document.addEventListener(
-      "click",
-      function (e) {
-        var a = e.target && e.target.closest && e.target.closest("a[href]");
-        if (a) m(a);
-      },
-      true
-    );
-  })();
+    document.querySelector("video")?.addEventListener("error", function () {
+      var el = document.getElementById("video-error");
+      if (el) el.hidden = false;
+    });
   </script>
 </body>
 </html>
