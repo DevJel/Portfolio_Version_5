@@ -1,0 +1,19 @@
+# Portfolio Version 5 — Cloudflare Pages + Functions
+name = "jelvan-portfolio-v5"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "."
+
+# D1 (SQLite at the edge — Turso-compatible schema)
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-v5-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Optional: service binding to a dedicated mailer Worker
+# [[services]]
+# binding = "MAILER"
+# service = "jelvan-portfolio-v5-mailer"
+
+[vars]
+CONTACT_TO = "hello@work.jelvan.pro"
+SITE_ORIGIN = "https://portfolio.jelvan.pro"
