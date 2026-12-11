@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jelvan Ric — Portfolio Version 5. AI Engineer, Full Stack Developer, HR Tech. Glass folder portfolio with interactive themes and MCP playground.">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Jelvan Ric — Portfolio V5</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Jelvan Ric — Portfolio V5">
+  <meta property="og:description" content="AI Engineer · Full Stack Developer · HR Tech Builder. Interactive glass-folder portfolio.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/assets/css/v5-app.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/assets/js/app.bundle.js"></script>
+  <script>
+  (function () {
+    function m(a) {
+      var h = a.getAttribute("href");
+      if (!h) return;
+      try {
+        var u = new URL(h, document.baseURI);
+        if (
+          ((u.protocol === "http:" || u.protocol === "https:") && u.host !== location.host) ||
+          u.protocol === "mailto:" ||
+          u.protocol === "tel:" ||
+          u.protocol === "sms:"
+        ) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+      } catch (e) {}
+    }
+    function s() {
+      document.querySelectorAll("a[href]").forEach(m);
+    }
+    if (document.readyState !== "loading") s();
+    else document.addEventListener("DOMContentLoaded", s);
+    document.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target && e.target.closest && e.target.closest("a[href]");
+        if (a) m(a);
+      },
+      true
+    );
+  })();
+  </script>
+</body>
+</html>
