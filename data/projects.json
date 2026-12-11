@@ -1,0 +1,179 @@
+{
+  "intro": {
+    "greeting": "Hi, I'm JELVAN.",
+    "fullName": "Jelvan Ricolcol",
+    "tagline": "AI Engineer · Full Stack Developer · HR Tech Builder",
+    "blurb": "I design and ship systems that teams actually run on Monday morning — multi-agent CEO platforms, email workspaces, HRIS, LMS, and Cloudflare-native products.",
+    "videoUrl": "https://res.cloudinary.com/skaugt7q/video/upload/v1794463207/Introduction%20Video.mov",
+    "videoLabel": "Jelvan Ricolcol introduction video",
+    "location": "Philippines · Remote",
+    "email": "rjelvan.bdm@operavaglobal.com"
+  },
+  "projects": [
+    {
+      "id": "im-the-ceo-mcp",
+      "name": "IM THE CEO — Multi-Agent CEO",
+      "slug": "multi-agent-ceo",
+      "featured": true,
+      "category": "AI / MCP",
+      "tag": "Multi-Agent · MCP · Governance",
+      "repo": "https://github.com/DevJel/IM_THE_CEO_MCP",
+      "related": ["https://github.com/DevJel/CEO_DASHBOARD-"],
+      "stack": ["TypeScript", "MCP", "Cloudflare Workers", "Turso", "Department Agents"],
+      "summary": "Multi-agent orchestration with dedicated AI agent workers for every department — executive control, compliance, daily branded reports, and CEO decision gates.",
+      "problem": "Companies need consistent governance across AI agents: same branding, approvals, reporting chain, and high-risk decision rules — not one-off demos.",
+      "solution": "An authoritative MCP service that exposes org chart, department charters, Golden Rule policy stack, daily report workflow, compliance tools, and high-risk legal decision flows. Agents load policy before acting; CEO approval is required for termination and other high-risk actions.",
+      "outcome": "Department agents, GM consolidation, auditor review, and CEO daily executive report chain — with Philippine OPC compliance sources and independent CEO email handler path.",
+      "features": [
+        "AI agents per department with charters and operating instructions",
+        "Golden Rule policy stack before any worker acts",
+        "Mandatory end-of-day branded reporting chain",
+        "Compliance module (BIR, SSS, PhilHealth, Pag-IBIG, SEC, DOLE, NPC)",
+        "High-risk legal decisions require recorded CEO approval",
+        "Cloudflare Worker HTTP API + Turso for CEO dashboard backend"
+      ]
+    },
+    {
+      "id": "leadmaster",
+      "name": "LeadMASTER",
+      "slug": "leadmaster",
+      "category": "Email / AI",
+      "tag": "Email Workspace · SES · API",
+      "repo": "https://github.com/DevJel/LeadMASTER",
+      "live": "https://leadmaster.jelvan.pro",
+      "stack": ["Cloudflare Workers", "D1", "R2", "AWS SES", "Workers AI"],
+      "summary": "Email workspace and developer integration service — inbox, compose, account-scoped API keys, webhooks, delivery tracking, and AI reply suggestions.",
+      "problem": "Teams need a controlled outbound/inbound email platform with developer APIs, delivery events, and human-reviewed AI assistance — without mixing personal and product mail.",
+      "solution": "Dedicated LeadMASTER domain and Workers stack: human admin auth with OTP, account-scoped keys, SES send queue, inbound Worker for app@leadmaster.jelvan.pro, SNS delivery events, and Workers AI draft suggestions.",
+      "outcome": "Production workspace at leadmaster.jelvan.pro with inbox/sent/bounce views, API, webhooks, and daily operational reporter.",
+      "features": [
+        "Account-scoped email API and webhooks",
+        "SES SMTP + delivery event tracking",
+        "Dedicated inbound inbox",
+        "AI reply suggestions with human review",
+        "Daily reporter / auto-heal operational checks"
+      ]
+    },
+    {
+      "id": "jelhr",
+      "name": "JelHR System",
+      "slug": "jelhr-system",
+      "category": "HR",
+      "tag": "HRIS · Multi-tenant",
+      "repo": "https://github.com/DevJel/jelhr-system",
+      "live": "https://jelhr-system-213.pages.dev",
+      "stack": ["Cloudflare Pages", "D1", "R2", "Workers AI", "Vectorize", "SES"],
+      "summary": "Multi-tenant HRIS covering recruitment, onboarding, time tracking, documents, e-signatures, communications, and AI-assisted HR workflows.",
+      "problem": "HR teams need one system for hiring through offboarding with real tenant isolation — not spreadsheets and scattered tools.",
+      "solution": "Cloudflare Pages + Functions HRIS with D1 as system of record, R2 for private files, Workers AI for drafting/screening assistance, and internal mailer binding for SES.",
+      "outcome": "Deployed Pages application with auth, recruitment/careers APIs, time and onboarding workflows, and documented RBAC/security boundaries.",
+      "features": [
+        "Multi-tenant organization model",
+        "Recruitment and public careers",
+        "Onboarding tasks and time entries",
+        "Private document storage on R2",
+        "AI assistant for HR drafting (human-reviewed)"
+      ]
+    },
+    {
+      "id": "proctorava",
+      "name": "PROCTORAVA",
+      "slug": "proctorava",
+      "category": "LMS",
+      "tag": "LMS · Assessments · Credentials",
+      "repo": "https://github.com/DevJel/Proctorava",
+      "live": "https://proctorava.pages.dev",
+      "stack": ["Cloudflare Pages", "Workers", "D1", "SES"],
+      "summary": "Learning management, proctored assessments, and verified credentials — twelve first-party assessments plus multi-organization marketplace model.",
+      "problem": "Schools and companies need controlled assessments and credentials without losing ownership of the core catalog.",
+      "solution": "Pages-hosted LMS frontend with Worker auth (email OTP), D1 sessions, guest practice mode, and proctored official assessment path.",
+      "outcome": "Live site at proctorava.pages.dev with assessment catalog and authentication architecture ready for production Worker/D1/SES completion.",
+      "features": [
+        "Twelve first-party assessments",
+        "Guest practice vs official proctored flow",
+        "Organization marketplace model",
+        "Passwordless email OTP auth design"
+      ]
+    },
+    {
+      "id": "ai-api-store-hub",
+      "name": "AI API Store Hub",
+      "slug": "ai-api-store-hub",
+      "category": "AI / Platform",
+      "tag": "API Store · Billing · Workers AI",
+      "repo": "https://github.com/DevJel/ai-api-store-hub",
+      "stack": ["Cloudflare Workers", "Workers AI", "AI Gateway", "D1", "PayMongo"],
+      "summary": "Multi-tenant AI API store with prepaid wallets, API keys, PayMongo checkout, and metered Workers AI inference through AI Gateway.",
+      "problem": "Teams need a controlled way to sell and meter AI API access with prepaid balance and clear margin accounting.",
+      "solution": "Self-service console for keys and wallet top-ups (min PHP 100), webhook-confirmed PayMongo payments, and chat completions routed via Cloudflare AI Gateway.",
+      "outcome": "Platform model with 30% gross-margin pricing formula, admin console, and immutable revenue allocation records.",
+      "features": [
+        "Prepaid wallet + PayMongo hosted checkout",
+        "Hashed API keys, scoped usage",
+        "AI Gateway routing",
+        "Admin overview and adjustments with audit log"
+      ]
+    },
+    {
+      "id": "app-watchtower",
+      "name": "App Watchtower",
+      "slug": "app-watchtower",
+      "category": "Platform",
+      "tag": "Monitoring · Cloudflare",
+      "repo": "https://github.com/DevJel/app-watchtower",
+      "stack": ["TypeScript", "Cloudflare", "GitHub integration"],
+      "summary": "Cloudflare-first application and API monitoring architecture with security plan, GitHub integration, and optional AI monitoring.",
+      "problem": "Products need a clear monitoring and security posture across apps and APIs — not ad-hoc logs.",
+      "solution": "Architecture and implementation plan for watchtower-style monitoring on Cloudflare with optional AI-assisted signals.",
+      "outcome": "Documented monitoring architecture ready to bind to live Workers and status surfaces.",
+      "features": [
+        "App and API monitoring design",
+        "Security plan",
+        "GitHub integration path",
+        "Optional AI monitoring"
+      ]
+    },
+    {
+      "id": "jels-kitchenwares",
+      "name": "Jels Kitchenwares",
+      "slug": "jels-kitchenwares",
+      "category": "E-commerce",
+      "tag": "Online Store",
+      "repo": "https://github.com/DevJel/jelsketchenwares",
+      "stack": ["HTML", "Storefront"],
+      "summary": "Online storefront project for kitchenwares — product presentation and commerce flow foundation.",
+      "problem": "Need a clean storefront for product discovery and purchase path.",
+      "solution": "Static/commerce-oriented store presentation with responsive product views.",
+      "outcome": "Public store repository used in portfolio showcases.",
+      "features": ["Product catalog presentation", "Responsive store layout"]
+    },
+    {
+      "id": "knowledge-center",
+      "name": "Knowledge Center System",
+      "slug": "knowledge-center",
+      "category": "Docs",
+      "tag": "References · Knowledge",
+      "repo": "https://github.com/DevJel/knowledge-center-system",
+      "stack": ["HTML", "Documentation"],
+      "summary": "Work and web development reference hub — structured knowledge for delivery teams.",
+      "problem": "Delivery teams need a single place for process and technical references.",
+      "solution": "Curated knowledge center site for web development and operational references.",
+      "outcome": "Public reference system used alongside portfolio and internal work.",
+      "features": ["Structured reference content", "Portfolio-ready presentation"]
+    },
+    {
+      "id": "bolekpad",
+      "name": "BOLEKpad",
+      "slug": "bolekpad",
+      "category": "Productivity",
+      "tag": "Personal Workspace",
+      "repo": "https://github.com/DevJel/Bolekpad",
+      "stack": ["TypeScript"],
+      "summary": "Personal workspace application — notes and productivity surface for focused work.",
+      "problem": "Need a personal workspace that stays simple and fast.",
+      "solution": "TypeScript workspace app structure for personal productivity.",
+      "outcome": "Private production repo; public portfolio showcase pages in V4/V5.",
+      "features": ["Personal workspace", "Portfolio showcase path"]
+    }
+  ]
+}
