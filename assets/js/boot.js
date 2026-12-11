@@ -1,5 +1,5 @@
 // Portfolio V5 app loader (deflate-raw parts → exact glass-folder UI)
-const PARTS = ["/assets/js/zd0.txt", "/assets/js/zd1.txt"];
+const PARTS = ["/assets/js/p0.txt","/assets/js/p1.txt","/assets/js/p2.txt","/assets/js/p3.txt"];
 async function main() {
   const texts = await Promise.all(PARTS.map((u) => fetch(u).then((r) => {
     if (!r.ok) throw new Error("Failed to load " + u);
