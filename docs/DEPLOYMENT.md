@@ -1,91 +1,104 @@
 # Deployment — Portfolio Version 5
 
-**Status: complete scaffold** — UI, contact API, D1/Turso schema, Wrangler, headers, and docs are in place.
+Deploy **in the same Cloudflare account** as Portfolio V4.
 
-## Stack
+| | V4 (existing) | V5 (this repo) |
+|--|---------------|----------------|
+| **Pages project** | `jelvan-portfolio-introduction` | `jelvan-portfolio-v5` |
+| **Repo** | `DevJel/Portfolio_Version_4.0` | `DevJel/Portfolio_Version_5` |
+| **Branch** | `main` | `main` |
+| **Build** | none (static root) | none (static root) |
+| **URL** | https://jelvan-portfolio-introduction.pages.dev/ | https://jelvan-portfolio-v5.pages.dev/ |
 
-| Layer | Choice |
-|-------|--------|
-| Hosting | Cloudflare Pages |
-| Functions | Pages Functions (`functions/api/contact.js`) |
-| Database | Cloudflare D1 (SQLite) — schema compatible with **Turso / libSQL** |
-| Email (optional) | Worker service binding `MAILER` |
-| UI | Exact glass-folder React app (sounds, themes, folders, MCP playground) |
+Do **not** replace the V4 project. Create a **new** Pages project alongside it in the same account.
 
-## 1. Create D1 database
+---
+
+## Option A — Cloudflare Dashboard (recommended, Git-connected)
+
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → log into the **same account** that hosts `jelvan-portfolio-introduction`.
+2. **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+3. Select GitHub → `DevJel/Portfolio_Version_5`.
+4. Configure:
+   - **Project name:** `jelvan-portfolio-v5`
+   - **Production branch:** `main`
+   - **Framework preset:** None
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `/` (repository root)
+5. **Save and Deploy**.
+6. After the first deploy succeeds, open:  
+   `https://jelvan-portfolio-v5.pages.dev/`
+
+### Optional: D1 for contact form
+
+Still in the same account:
 
 ```bash
+npx wrangler login
 npx wrangler d1 create portfolio-v5-db
 ```
 
-Copy the `database_id` into `wrangler.toml` → `[[d1_databases]].database_id`.
+Copy `database_id` into `wrangler.toml` (or set the binding in the Pages project settings):
 
-Apply schema (remote):
+- Binding name: `DB`
+- Database: `portfolio-v5-db`
+
+Apply schema:
 
 ```bash
-npm run db:migrate
-# or
 npx wrangler d1 execute portfolio-v5-db --remote --file=./db/schema.sql
 ```
 
-Local:
+Pages → project **jelvan-portfolio-v5** → Settings → Variables:
+
+- `CONTACT_TO` = `hello@work.jelvan.pro`
+- `SITE_ORIGIN` = `https://jelvan-portfolio-v5.pages.dev` (or your custom domain later)
+
+---
+
+## Option B — CLI deploy (same account)
+
+From your machine (must be logged into the V4 account):
 
 ```bash
-npm run db:migrate:local
-```
-
-### Turso alternative
-
-The same `db/schema.sql` works on Turso. Create a DB, set secrets, and swap the contact handler to `@libsql/client` with `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` if you prefer Turso over D1.
-
-## 2. Cloudflare Pages project
-
-1. Dashboard → Workers & Pages → Create → Connect `DevJel/Portfolio_Version_5`
-2. Production branch: `main`
-3. Build command: *(empty)*
-4. Build output directory: `/` (repo root)
-5. Add binding:
-   - **D1** → `DB` → `portfolio-v5-db`
-6. Variables:
-   - `CONTACT_TO` = `hello@work.jelvan.pro`
-   - `SITE_ORIGIN` = `https://portfolio.jelvan.pro` (or your Pages URL)
-
-## 3. Contact form
-
-- Endpoint: `POST /api/contact`
-- Body JSON: `{ name, email, topic, message }`
-- Features: honeypot, IP rate limit (8/hour), D1 persist, CORS, optional MAILER
-- UI contact tab saves via the portfolio records path in the SPA; wire production form posts to `/api/contact` when you replace the mock records layer.
-
-## 4. Deploy
-
-```bash
+git clone https://github.com/DevJel/Portfolio_Version_5.git
+cd Portfolio_Version_5
 npm install
+npx wrangler login
+# Confirm the account that lists jelvan-portfolio-introduction
 npm run deploy
-# or connect Git so every push to main deploys
+# → wrangler pages deploy . --project-name jelvan-portfolio-v5
 ```
 
-## 5. Local preview
+First run may prompt to create the Pages project; accept so it is created under the logged-in account.
 
-```bash
-npm run dev          # static serve :8080
-npm run pages:dev    # Pages + Functions :8788
-```
+---
 
-## 6. Custom domain
+## Custom domain (optional)
 
-Cloudflare Pages → Custom domains → `portfolio.jelvan.pro`
+Pages → **jelvan-portfolio-v5** → **Custom domains** → e.g. `portfolio.jelvan.pro`  
+Then set `SITE_ORIGIN` to that domain and update `sitemap.xml` if needed.
 
-Update `SITE_ORIGIN` and `sitemap.xml` / `robots.txt` accordingly.
+V4 can keep `jelvan-portfolio-introduction.pages.dev` (and any domain already attached to V4).
 
-## Checklist
+---
 
-- [x] Repo structure + theme docs
-- [x] `wrangler.toml` + D1/Turso schema
-- [x] Contact API (honeypot, rate limit, CORS)
-- [x] Security `_headers`
-- [x] `robots.txt` / `sitemap.xml` / favicon
-- [x] Glass-folder UI shell (`index.html` + `assets/js/boot.js`)
-- [ ] Upload full UI CSS + compressed app parts (`assets/css/v5-app.css`, `assets/js/p0–p3.txt`) — see README
-- [ ] Bind D1 `database_id` in Wrangler / Pages
-- [ ] First production deploy + domain
+## Contact API notes
+
+- Endpoint: `POST /api/contact` (`functions/api/contact.js`)
+- Works without D1 for basic validation; **persisting** messages needs the `DB` binding
+- Optional mailer: deploy a Worker named `jelvan-portfolio-v5-mailer` in the **same** account and add a service binding `MAILER` (same pattern as V4’s `jelvan-portfolio-v4-mailer`)
+
+---
+
+## Verify release
+
+1. Cloudflare Pages shows a successful production deployment for the latest `main` SHA.
+2. Open homepage — intro video and **Hi, I'm JELVAN.**
+3. Open `#projects` and a case-study expand.
+4. Hit `/showcase/` docs paths if linked.
+5. A green GitHub commit alone does **not** prove Cloudflare deployed it — check the Pages deployment SHA.
+
+## Rollback
+
+Use Cloudflare Pages deployment history for this project only. Do not rewrite Git history to roll back production.
