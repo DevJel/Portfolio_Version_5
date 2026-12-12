@@ -3,36 +3,47 @@
 **Hi, I'm JELVAN.** AI Engineer · Full Stack Developer · HR Tech Builder.
 
 - **Repo:** https://github.com/DevJel/Portfolio_Version_5  
-- **Deploy target (same CF account as V4):** Pages project `jelvan-portfolio-v5`  
-- **Expected URL:** https://jelvan-portfolio-v5.pages.dev/  
-- **V4 (do not replace):** https://jelvan-portfolio-introduction.pages.dev/
+- **Pages project (same CF account as V4):** `jelvan-portfolio-v5`  
+- **URL:** https://jelvan-portfolio-v5.pages.dev/  
+- **Admin:** `/admin/` · **V4 (unchanged):** https://jelvan-portfolio-introduction.pages.dev/
 
-## Deploy (same account as V4)
+## Deployment steps (same account as V4)
 
-Full steps: **[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)**
+Full guide: **[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)** · Admin: **[docs/ADMIN.md](./docs/ADMIN.md)**
 
-**Dashboard (Git-connected):**
-1. Cloudflare Dashboard → **same account** as `jelvan-portfolio-introduction`
-2. Workers & Pages → Create → Connect Git → `DevJel/Portfolio_Version_5`
-3. Project name: `jelvan-portfolio-v5` · branch `main` · **no build command** · output `/`
-4. Save and Deploy
+### 1. Create Pages project
+1. [Cloudflare Dashboard](https://dash.cloudflare.com/) → account that has `jelvan-portfolio-introduction`
+2. **Workers & Pages** → **Create** → **Connect to Git** → `DevJel/Portfolio_Version_5`
+3. Project name: **`jelvan-portfolio-v5`** · branch **`main`** · build command **empty** · output **`/`**
+4. **Save and Deploy** → https://jelvan-portfolio-v5.pages.dev/
 
-**CLI:**
+### 2. D1 database
 ```bash
-npx wrangler login   # must be the V4 account
-npm run deploy       # pages deploy → jelvan-portfolio-v5
+npx wrangler login
+npx wrangler d1 create portfolio-v5-db
+npx wrangler d1 execute portfolio-v5-db --remote --file=./db/schema.sql
+```
+Bind as **`DB`** on the Pages project.
+
+### 3. Variables & secrets
+| Name | Notes |
+|------|--------|
+| `SITE_ORIGIN` | `https://jelvan-portfolio-v5.pages.dev` |
+| `CONTACT_TO` | e.g. `hello@work.jelvan.pro` |
+| `ADMIN_PASSWORD` | **Secret** — required for `/admin` |
+| `ADMIN_EMAIL` | **Secret** — optional email lock |
+
+```bash
+npx wrangler pages secret put ADMIN_PASSWORD --project-name jelvan-portfolio-v5
 ```
 
-## What’s complete
+### 4. CLI deploy (optional)
+```bash
+npm install && npx wrangler login && npm run deploy
+```
 
-| Item | Status |
-|------|--------|
-| Intro video (same Cloudinary as V4) | Done |
-| Hi, I'm JELVAN. | Done |
-| Featured Multi-Agent CEO + projects | Done |
-| Case studies + showcase docs | Done |
-| Contact API + D1 schema scaffold | Done |
-| Cloudflare deploy config | Ready |
+### 5. Verify
+Homepage, mobile layout, `/admin/` login, contact API, publish a draft project from the dashboard.
 
 ## Local preview
 
@@ -41,15 +52,15 @@ npm install
 npm run dev
 ```
 
-## Structure
+## What’s included
 
-```text
-index.html                 # Intro + projects
-data/projects.json
-showcase/                  # Per-project documentation
-docs/case-studies/
-functions/api/contact.js
-wrangler.toml              # jelvan-portfolio-v5
-```
+| Area | Status |
+|------|--------|
+| Intro video + Hi, I'm JELVAN | Done |
+| Projects, case studies, showcase docs | Done |
+| Responsive theme (`#0a0a0a` / `#e2482a`) | Done |
+| Contact API | Done |
+| Admin: projects, research, profile/resume | Done |
+| Deploy docs | Done |
 
 **Owner:** DevJel (Jelvan Ricolcol) · **Visibility:** Public
