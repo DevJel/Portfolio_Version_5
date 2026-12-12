@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Admin login — Portfolio V5</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v5-app.css">
+  <style>
+    body { min-height: 100dvh; display: grid; place-items: center; padding: 1.25rem; }
+    .login-card {
+      width: min(100%, 400px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <p class="eyebrow">Portfolio V5</p>
+    <h1 style="font-size:1.5rem;margin:.5rem 0 0">Admin login</h1>
+    <p style="color:var(--muted);font-size:.9rem;margin:.5rem 0 1.25rem">Post projects, publish research, update resume & profile.</p>
+    <form id="login-form">
+      <div class="field" style="margin-bottom:.85rem">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="Admin email">
+      </div>
+      <div class="field" style="margin-bottom:1rem">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Admin password">
+      </div>
+      <button type="submit" class="btn btn-accent" style="width:100%" id="login-btn">Sign in</button>
+      <p class="form-status" id="status" role="status"></p>
+    </form>
+    <p style="margin-top:1rem;font-size:.8rem;color:var(--muted)"><a href="/" style="text-decoration:underline">← Back to site</a></p>
+  </div>
+  <script>
+    (async () => {
+      try {
+        const r = await fetch("/api/admin/me", { credentials: "same-origin" });
+        if (r.ok) location.replace("/admin/dashboard.html");
+      } catch {}
+    })();
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("status");
+      const btn = document.getElementById("login-btn");
+      status.textContent = "";
+      status.className = "form-status";
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Login failed");
+        location.href = "/admin/dashboard.html";
+      } catch (err) {
+        status.textContent = err.message || "Login failed";
+        status.classList.add("err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
