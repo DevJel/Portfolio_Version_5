@@ -1,5 +1,4 @@
--- Portfolio V5 contact + inquiry storage
--- Compatible with Cloudflare D1 and Turso (libSQL)
+-- Portfolio V5 — D1 / Turso-compatible schema
 
 CREATE TABLE IF NOT EXISTS contact_messages (
   id TEXT PRIMARY KEY,
@@ -16,9 +15,61 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_contact_email ON contact_messages(email);
 
--- Optional audit / rate-limit helper
 CREATE TABLE IF NOT EXISTS contact_rate (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL DEFAULT 0,
   window_start TEXT NOT NULL
 );
+
+-- Admin sessions (token hash stored; raw token only in cookie)
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  id TEXT PRIMARY KEY,
+  token_hash TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  expires_at TEXT NOT NULL,
+  ip TEXT,
+  user_agent TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_admin_sessions_hash ON admin_sessions(token_hash);
+CREATE INDEX IF NOT EXISTS idx_admin_sessions_expires ON admin_sessions(expires_at);
+
+-- Projects posted from admin dashboard
+CREATE TABLE IF NOT EXISTS projects (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  tag TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT 'Project',
+  summary TEXT NOT NULL DEFAULT '',
+  stack TEXT NOT NULL DEFAULT '[]',
+  repo_url TEXT NOT NULL DEFAULT '',
+  live_url TEXT NOT NULL DEFAULT '',
+  featured INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'draft',
+  body_md TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  published_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
+CREATE INDEX IF NOT EXISTS idx_projects_sort ON projects(sort_order, updated_at DESC);
+
+-- Published research / notes from admin
+CREATE TABLE IF NOT EXISTS research (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  summary TEXT NOT NULL DEFAULT '',
+  tags TEXT NOT NULL DEFAULT '[]',
+  body_md TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'draft',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  published_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_research_status ON research(status);
+CREATE INDEX IF NOT EXISTS idx_research_updated ON research(updated_at DESC);
