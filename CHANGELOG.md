@@ -1,29 +1,18 @@
 # Changelog — Portfolio Version 5
 
-## [5.3.0] — 2026-12-12
+## [5.4.0] — 2026-12-13
 
-### Showcase documentation complete
-Full per-project showcase docs under `showcase/` (overview, features, stack, links, boundaries):
+### Complete responsive polish (theme colors unchanged)
+- Full design system in `assets/css/v5-app.css` — safe areas, fluid type, touch targets
+- Mobile hamburger menu + skip link + focus styles
+- Contact form posts to `/api/contact` (honeypot + status messages)
+- Project grid improves on phone / tablet / desktop
+- 404 matches dark theme
+- Reduced-motion support
 
-- `showcase/README.md` — index of all projects
-- `showcase/multi-agent-ceo/` — MCP tools, Golden Rule, compliance, high-risk legal path
-- `showcase/leadmaster/` — workspace, API, inbound/outbound, delivery statuses
-- `showcase/jelhr-system/` — HRIS domains, architecture, AI policy
-- `showcase/proctorava/` — assessments, guest vs official, marketplace
-- `showcase/ai-api-store-hub/` — wallet, PayMongo, admin, API routes
-- `showcase/app-watchtower/` — monitoring architecture
-- `showcase/jels-kitchenwares/`, `knowledge-center/`, `bolekpad/`
+**Theme retained:** `#0a0a0a` background · `#e2482a` accent · `#22395e` secondary
 
-## [5.2.0] — 2026-12-12
-
-- Long-form case studies under `docs/case-studies/`
-- Expanded `data/projects.json` with structured `caseStudy` objects
-
-## [5.1.0] — 2026-12-12
-
-- Intro video + **Hi, I'm JELVAN.**
-- Featured Multi-Agent CEO + project catalog
-
-## [5.0.0] — 2026-12-12
-
-- Cloudflare Pages, contact API, D1/Turso, Wrangler scaffold
+## [5.3.0] — Showcase documentation complete
+## [5.2.0] — Detailed case studies
+## [5.1.0] — Intro video + Hi I'm JELVAN
+## [5.0.0] — Cloudflare scaffold
