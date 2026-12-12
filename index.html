@@ -2,89 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hi, I'm JELVAN — detailed case studies: Multi-agent CEO, LeadMASTER, JelHR, PROCTORAVA, AI API Store Hub.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Hi, I'm JELVAN — AI Engineer, Full Stack Developer, HR Tech. Multi-agent CEO, LeadMASTER, JelHR, PROCTORAVA and more.">
   <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
   <title>Jelvan Ricolcol — Portfolio V5</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://jelvan-portfolio-v5.pages.dev/">
+  <meta property="og:title" content="Hi, I'm JELVAN — Portfolio V5">
+  <meta property="og:description" content="AI Engineer · Full Stack · HR Tech. Multi-agent CEO platform and selected systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jelvan-portfolio-v5.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/css/v5-app.css">
-  <style>
-    :root{--bg:#0a0a0a;--surface:#141414;--ink:#f5f5f5;--muted:#a3a3a3;--line:rgba(255,255,255,.12);--accent:#e2482a}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
-    header{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(10,10,10,.85);border-bottom:1px solid var(--line)}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
-    .brand{display:flex;align-items:center;gap:.65rem;font-weight:700}
-    .mark{width:2.25rem;height:2.25rem;border-radius:.75rem;display:grid;place-items:center;color:#fff;font-size:.85rem;background:linear-gradient(135deg,#e2482a,#22395e)}
-    .nav-links{display:flex;flex-wrap:wrap;gap:.35rem .85rem;font-size:.85rem;color:var(--muted)}.nav-links a:hover{color:var(--ink)}
-    .btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.65rem 1.1rem;font-weight:600;font-size:.875rem;border:1px solid transparent}
-    .btn-primary{background:#fff;color:#111}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-    .hero{padding:2.5rem 0 1.5rem}.eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
-    h1{margin:.75rem 0 0;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;font-weight:700}h1 span{color:var(--accent)}
-    .lead{margin:1rem 0 0;max-width:38rem;color:var(--muted);font-size:1.05rem}
-    .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}.chip{border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem;font-size:.75rem;background:var(--surface)}
-    .video-block{margin-top:2rem}.video-frame{border-radius:18px;overflow:hidden;border:1px solid #000;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-    .video-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
-    .section{padding:3rem 0;border-top:1px solid var(--line)}.section h2{margin:0;font-size:clamp(1.5rem,3vw,2rem)}.section p.sub{margin:.5rem 0 0;color:var(--muted);max-width:42rem}
-    .grid{display:grid;gap:1rem;margin-top:1.5rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem;display:flex;flex-direction:column;gap:.65rem;transition:transform .2s ease,box-shadow .2s ease}
-    .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
-    .card.featured{grid-column:1/-1;background:linear-gradient(145deg,#1a1210,#141418 55%,#10141c);border-color:rgba(226,72,42,.35)}
-    .card .tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.card h3{margin:0;font-size:1.15rem}
-    .card .summary{margin:0;color:var(--muted);font-size:.9rem}
-    .stack{display:flex;flex-wrap:wrap;gap:.35rem}.stack span{font-size:.7rem;padding:.2rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-    .card-actions{display:flex;flex-wrap:wrap;gap:.65rem}.card-actions a{font-size:.8rem;font-weight:600;opacity:.9}.card-actions a:hover{opacity:1;text-decoration:underline}
-    details.case{margin-top:.35rem;border-top:1px solid var(--line);padding-top:.85rem;font-size:.875rem;color:var(--muted)}
-    details.case summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
-    details.case summary::-webkit-details-marker{display:none}
-    .case-body{margin-top:.85rem;display:grid;gap:.75rem}
-    .case-body h4{margin:0 0 .25rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.9}
-    .case-body p,.case-body li{line-height:1.55}.case-body ul{margin:.35rem 0 0;padding-left:1.15rem}
-    .case-grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-    .case-panel{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:.85rem;padding:.85rem}
-    footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.85rem}
-    footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-    @media (max-width:640px){.nav-links{display:none}}
-  </style>
 </head>
 <body>
-  <header>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="/"><span class="mark">JR</span><span>Jelvan · V5</span></a>
+      <a class="brand" href="/">
+        <span class="mark" aria-hidden="true">JR</span>
+        <span>Jelvan · V5</span>
+      </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#intro">Intro</a>
         <a href="#projects">Projects</a>
         <a href="#ceo">Multi-Agent CEO</a>
-        <a href="/docs/case-studies/">Case studies</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Hire me</a>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Hire me</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="wrap mobile-panel" id="mobile-nav" hidden>
+      <nav aria-label="Mobile">
+        <a href="#intro">Intro</a>
+        <a href="#projects">Projects</a>
+        <a href="#ceo">Multi-Agent CEO</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:rjelvan.bdm@operavaglobal.com">Email Jelvan</a>
+        <a href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </div>
   </header>
-  <main>
+
+  <main id="main">
     <section class="hero wrap" id="intro">
       <p class="eyebrow">Portfolio Version 5 · Introduction</p>
-      <h1>Hi, I'm <span>JELVAN</span>.</h1>
+      <h1>Hi, I'm <span class="accent">JELVAN</span>.</h1>
       <p class="lead">AI Engineer · Full Stack Developer · HR Tech Builder. I ship systems teams actually run — multi-agent CEO platforms, email workspaces, HRIS, LMS, and Cloudflare-native products.</p>
-      <div class="chips">
-        <span class="chip">Philippines · Remote</span>
-        <span class="chip">Cloudflare · MCP · SES</span>
-        <span class="chip">Available for select projects</span>
+      <div class="chips" role="list">
+        <span class="chip" role="listitem">Philippines · Remote</span>
+        <span class="chip" role="listitem">Cloudflare · MCP · SES</span>
+        <span class="chip" role="listitem">Available for select projects</span>
       </div>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+        <a class="btn btn-ghost" href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
       <div class="video-block">
         <p class="eyebrow" style="margin-bottom:.65rem">Introduction video</p>
         <div class="video-frame">
-          <video controls preload="metadata" playsinline aria-label="Jelvan Ricolcol introduction video" src="https://res.cloudinary.com/skaugt7q/video/upload/v1794463207/Introduction%20Video.mov"></video>
+          <video controls preload="metadata" playsinline webkit-playsinline aria-label="Jelvan Ricolcol introduction video" src="https://res.cloudinary.com/skaugt7q/video/upload/v1794463207/Introduction%20Video.mov"></video>
         </div>
-        <p id="video-error" hidden style="margin-top:.75rem;color:#fca5a5;font-size:.875rem">The video could not load.</p>
+        <p id="video-error" hidden class="form-status err" style="margin-top:.75rem">The video could not load. Check your connection or try again later.</p>
       </div>
     </section>
 
     <section class="section wrap" id="projects">
       <p class="eyebrow">Selected work</p>
       <h2>Projects & case studies</h2>
-      <p class="sub">Expand any card for context, problem, solution, outcomes, and boundaries. Long-form write-ups: <a href="/docs/case-studies/" style="text-decoration:underline;color:var(--ink)">docs/case-studies/</a>.</p>
+      <p class="sub">Expand any card for context, problem, solution, outcomes, and boundaries. Long-form docs: <a href="/showcase/">showcase/</a> · <a href="/docs/case-studies/">case studies</a>.</p>
 
       <div class="grid">
         <article class="card featured" id="ceo">
@@ -95,9 +89,10 @@
           <div class="card-actions">
             <a href="https://github.com/DevJel/IM_THE_CEO_MCP" target="_blank" rel="noopener">Repository</a>
             <a href="https://github.com/DevJel/CEO_DASHBOARD-" target="_blank" rel="noopener">CEO Dashboard</a>
-            <a href="/docs/case-studies/multi-agent-ceo.md">Full case study →</a>
+            <a href="/showcase/multi-agent-ceo/">Showcase</a>
+            <a href="/docs/case-studies/multi-agent-ceo.md">Case study</a>
           </div>
-          <details class="case" open>
+          <details class="case">
             <summary>Detailed case study</summary>
             <div class="case-body">
               <div class="case-grid">
@@ -106,17 +101,17 @@
               </div>
               <div class="case-panel"><h4>Solution</h4>
                 <ul>
-                  <li>Org chart, authority matrix, department charters (incl. Automation specialists)</li>
+                  <li>Org chart, authority matrix, department charters</li>
                   <li><strong>Golden Rule</strong> — branding, report standard, signatures, authority, and approvals before any worker acts</li>
-                  <li>Daily chain: Department → GM consolidation → Auditor → CEO executive report</li>
-                  <li>Compliance module (BIR, SSS, PhilHealth, Pag-IBIG, SEC, DOLE, NPC) with trusted-source registry</li>
-                  <li>High-risk legal path: Lawyer recommends · Auditor flags · GM escalates · <strong>CEO approves</strong> · Law Implementor executes</li>
-                  <li>Cloudflare Worker HTTP API + Turso for dashboard; independent CEO email handler</li>
+                  <li>Daily chain: Department → GM → Auditor → CEO executive report</li>
+                  <li>Compliance module (BIR, SSS, PhilHealth, Pag-IBIG, SEC, DOLE, NPC)</li>
+                  <li>High-risk legal path requires recorded <strong>CEO approval</strong></li>
+                  <li>Cloudflare Worker HTTP API + Turso; independent CEO email handler</li>
                 </ul>
               </div>
               <div class="case-grid">
-                <div class="case-panel"><h4>Outcomes</h4><ul><li>Consistent branded reports and role signatures</li><li>CEO-only gates for termination and high-risk matters</li><li>Compliance items stay visible until CEO acknowledges</li></ul></div>
-                <div class="case-panel"><h4>Boundaries</h4><ul><li>Phase 1 prioritizes contracts and governance; live data bindings are phased</li><li>Dashboard production readiness requires /readyz, Access, reviewer credentials</li><li>Agents must not invent financial numbers</li></ul></div>
+                <div class="case-panel"><h4>Outcomes</h4><ul><li>Consistent branded reports</li><li>CEO-only gates for high-risk matters</li><li>Compliance items visible until acknowledged</li></ul></div>
+                <div class="case-panel"><h4>Boundaries</h4><ul><li>Phase 1 prioritizes governance contracts</li><li>Dashboard readiness needs /readyz and Access</li><li>Agents must not invent financial numbers</li></ul></div>
               </div>
             </div>
           </details>
@@ -130,16 +125,16 @@
           <div class="card-actions">
             <a href="https://leadmaster.jelvan.pro" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/DevJel/LeadMASTER" target="_blank" rel="noopener">Repo</a>
-            <a href="/docs/case-studies/leadmaster.md">Full case study →</a>
+            <a href="/showcase/leadmaster/">Showcase</a>
           </div>
           <details class="case">
             <summary>Detailed case study</summary>
             <div class="case-body">
               <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Mixed inboxes blur ownership. “Accepted by SES” ≠ delivered. API keys must never cross accounts. AI drafts need human review.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Dedicated domain + Workers: admin OTP auth, account-scoped keys/webhooks, SES queue, inbound only for <code>app@leadmaster.jelvan.pro</code>, SNS events, Workers AI suggestions.</p></div>
+                <div class="case-panel"><h4>Problem</h4><p>Mixed inboxes blur ownership. “Accepted by SES” ≠ delivered. API keys must never cross accounts.</p></div>
+                <div class="case-panel"><h4>Solution</h4><p>Dedicated domain + Workers: OTP auth, account-scoped keys, SES queue, inbound for <code>app@leadmaster.jelvan.pro</code>, Workers AI suggestions with human review.</p></div>
               </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Production at leadmaster.jelvan.pro</li><li>REST under <code>/api/v1/accounts/{account_id}/…</code></li><li>Self-service multi-member orgs and production MCP not claimed live</li></ul></div>
+              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Production at leadmaster.jelvan.pro</li><li>REST under <code>/api/v1/accounts/{id}/…</code></li><li>Multi-member orgs / production MCP not claimed live</li></ul></div>
             </div>
           </details>
         </article>
@@ -152,16 +147,16 @@
           <div class="card-actions">
             <a href="https://jelhr-system-213.pages.dev" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/DevJel/jelhr-system" target="_blank" rel="noopener">Repo</a>
-            <a href="/docs/case-studies/jelhr-system.md">Full case study →</a>
+            <a href="/showcase/jelhr-system/">Showcase</a>
           </div>
           <details class="case">
             <summary>Detailed case study</summary>
             <div class="case-body">
               <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Hiring through offboarding needs one system with real tenant isolation and AI that cannot autonomously reject candidates.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Pages + Functions: D1 system of record, R2 private files, Workers AI drafting/screening (human-reviewed), internal SES mailer binding.</p></div>
+                <div class="case-panel"><h4>Problem</h4><p>Hiring through offboarding needs one system with real tenant isolation; AI must not autonomously reject candidates.</p></div>
+                <div class="case-panel"><h4>Solution</h4><p>Pages + Functions: D1 system of record, R2 private files, Workers AI drafting (human-reviewed), internal SES mailer.</p></div>
               </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Deployed on Operava business Cloudflare account</li><li>API-backed time and onboarding</li><li>Payroll/leave/full sync out of current claims</li></ul></div>
+              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Deployed on Operava Cloudflare account</li><li>API-backed time and onboarding</li><li>Payroll/leave not claimed complete</li></ul></div>
             </div>
           </details>
         </article>
@@ -174,16 +169,16 @@
           <div class="card-actions">
             <a href="https://proctorava.pages.dev" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/DevJel/Proctorava" target="_blank" rel="noopener">Repo</a>
-            <a href="/docs/case-studies/proctorava.md">Full case study →</a>
+            <a href="/showcase/proctorava/">Showcase</a>
           </div>
           <details class="case">
             <summary>Detailed case study</summary>
             <div class="case-body">
               <div class="case-grid">
                 <div class="case-panel"><h4>Problem</h4><p>Practice vs official credentials without losing catalog ownership.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Twelve first-party assessments; guest practice (browser-local); separate proctored path; verified org marketplace; email OTP auth design.</p></div>
+                <div class="case-panel"><h4>Solution</h4><p>Twelve first-party assessments; guest practice; separate proctored path; verified org marketplace; email OTP auth design.</p></div>
               </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Live catalog on Pages</li><li>Production auth gated on Worker/D1/SES e2e</li><li>Payments separate</li></ul></div>
+              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Live catalog on Pages</li><li>Production auth gated on Worker/D1/SES e2e</li></ul></div>
             </div>
           </details>
         </article>
@@ -195,16 +190,16 @@
           <div class="stack"><span>Workers AI</span><span>AI Gateway</span><span>D1</span><span>PayMongo</span></div>
           <div class="card-actions">
             <a href="https://github.com/DevJel/ai-api-store-hub" target="_blank" rel="noopener">Repo</a>
-            <a href="/docs/case-studies/ai-api-store-hub.md">Full case study →</a>
+            <a href="/showcase/ai-api-store-hub/">Showcase</a>
           </div>
           <details class="case">
             <summary>Detailed case study</summary>
             <div class="case-body">
               <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Prepaid, auditable AI API access with clear PHP margin — wallets must not credit on browser redirects alone.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Console for keys and top-ups (min PHP 100); PayMongo + signed webhooks; metered completions; 30% gross-margin formula; admin audit.</p></div>
+                <div class="case-panel"><h4>Problem</h4><p>Prepaid, auditable AI API access — wallets must not credit on browser redirects alone.</p></div>
+                <div class="case-panel"><h4>Solution</h4><p>Console for keys and top-ups (min PHP 100); PayMongo webhooks; 30% gross-margin formula; admin audit.</p></div>
               </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Immutable revenue allocation 30/70 per request</li><li>Only key hashes stored</li><li>Live pay requires production secrets and webhook tests</li></ul></div>
+              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Immutable revenue allocation 30/70</li><li>Only key hashes stored</li></ul></div>
             </div>
           </details>
         </article>
@@ -214,8 +209,10 @@
           <h3>App Watchtower</h3>
           <p class="summary">Cloudflare-first app/API monitoring architecture with security plan and optional AI monitoring.</p>
           <div class="stack"><span>TypeScript</span><span>Cloudflare</span><span>GitHub</span></div>
-          <div class="card-actions"><a href="https://github.com/DevJel/app-watchtower" target="_blank" rel="noopener">Repo</a></div>
-          <details class="case"><summary>Detailed case study</summary><div class="case-body"><div class="case-panel"><h4>Problem → Solution → Outcome</h4><p>Ad-hoc logs lack posture. Watchtower defines Cloudflare-native monitoring, security planning, GitHub hooks, and optional AI signals — ready to bind to live Workers.</p></div></div></details>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/app-watchtower" target="_blank" rel="noopener">Repo</a>
+            <a href="/showcase/app-watchtower/">Showcase</a>
+          </div>
         </article>
 
         <article class="card">
@@ -223,8 +220,10 @@
           <h3>Jels Kitchenwares</h3>
           <p class="summary">Online storefront for kitchenwares — product presentation and commerce foundation.</p>
           <div class="stack"><span>HTML</span><span>Storefront</span></div>
-          <div class="card-actions"><a href="https://github.com/DevJel/jelsketchenwares" target="_blank" rel="noopener">Repo</a></div>
-          <details class="case"><summary>Detailed case study</summary><div class="case-body"><div class="case-panel"><h4>Problem → Solution → Outcome</h4><p>Clean product discovery path. Responsive storefront used in portfolio Mac-screen showcases and the public store repository.</p></div></div></details>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/jelsketchenwares" target="_blank" rel="noopener">Repo</a>
+            <a href="/showcase/jels-kitchenwares/">Showcase</a>
+          </div>
         </article>
 
         <article class="card">
@@ -232,8 +231,10 @@
           <h3>Knowledge Center</h3>
           <p class="summary">Work and web development reference hub for delivery teams.</p>
           <div class="stack"><span>HTML</span><span>Docs</span></div>
-          <div class="card-actions"><a href="https://github.com/DevJel/knowledge-center-system" target="_blank" rel="noopener">Repo</a></div>
-          <details class="case"><summary>Detailed case study</summary><div class="case-body"><div class="case-panel"><h4>Problem → Solution → Outcome</h4><p>Scattered docs slow delivery. Curated knowledge center used alongside portfolio and internal Operava work.</p></div></div></details>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/knowledge-center-system" target="_blank" rel="noopener">Repo</a>
+            <a href="/showcase/knowledge-center/">Showcase</a>
+          </div>
         </article>
 
         <article class="card">
@@ -241,8 +242,10 @@
           <h3>BOLEKpad</h3>
           <p class="summary">Personal workspace — notes and productivity for focused work.</p>
           <div class="stack"><span>TypeScript</span></div>
-          <div class="card-actions"><a href="https://github.com/DevJel/Bolekpad" target="_blank" rel="noopener">Repo</a></div>
-          <details class="case"><summary>Detailed case study</summary><div class="case-body"><div class="case-panel"><h4>Problem → Solution → Outcome</h4><p>Heavy tools get in the way. TypeScript workspace with public portfolio showcases; production source remains private.</p></div></div></details>
+          <div class="card-actions">
+            <a href="https://github.com/DevJel/Bolekpad" target="_blank" rel="noopener">Repo</a>
+            <a href="/showcase/bolekpad/">Showcase</a>
+          </div>
         </article>
       </div>
     </section>
@@ -251,29 +254,65 @@
       <p class="eyebrow">Contact</p>
       <h2>Let’s build something useful</h2>
       <p class="sub">Tell me the goal, audience, and deadline. I reply with a plan — not a pitch.</p>
-      <div class="chips" style="margin-top:1.25rem">
-        <span class="chip">rjelvan.bdm@operavaglobal.com</span>
-        <span class="chip">Remote · Worldwide</span>
-      </div>
-      <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.65rem">
-        <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Email Jelvan</a>
-        <a class="btn btn-ghost" href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="/docs/case-studies/">Case studies</a>
-        <a class="btn btn-ghost" href="/data/projects.json">projects.json</a>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p class="eyebrow">Direct</p>
+          <p style="margin:.75rem 0 0;font-size:1.05rem;font-weight:600">rjelvan.bdm@operavaglobal.com</p>
+          <p style="margin:.5rem 0 0;color:var(--muted);font-size:.9rem">Philippines · Remote · Worldwide</p>
+          <div class="hero-actions" style="margin-top:1.25rem">
+            <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Email</a>
+            <a class="btn btn-ghost" href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" novalidate>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-row two">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@company.com">
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:.85rem">
+              <div class="field">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                  <option>A project</option>
+                  <option>Consulting</option>
+                  <option>Collaboration</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:.85rem">
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required maxlength="5000" placeholder="Goal, audience, timeline…"></textarea>
+              </div>
+            </div>
+            <div class="hero-actions" style="margin-top:1rem">
+              <button type="submit" class="btn btn-accent" id="contact-submit">Send message</button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
-  <footer>
+
+  <footer class="site-footer">
     <div class="wrap row">
       <span>© Jelvan Ricolcol — Portfolio Version 5</span>
-      <span>Detailed case studies from live repositories</span>
+      <span>Theme preserved · responsive for all devices</span>
     </div>
   </footer>
-  <script>
-    document.querySelector("video")?.addEventListener("error", function () {
-      var el = document.getElementById("video-error");
-      if (el) el.hidden = false;
-    });
-  </script>
+
+  <script src="/assets/js/v5-site.js" defer></script>
 </body>
 </html>
