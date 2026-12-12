@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Admin dashboard — Portfolio V5</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v5-app.css">
+  <style>
+    .tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin:1rem 0 1.25rem; }
+    .tab {
+      border:1px solid var(--line); background:var(--surface); color:var(--muted);
+      border-radius:999px; padding:.5rem 1rem; font-weight:600; font-size:.85rem; cursor:pointer;
+    }
+    .tab.active { background:#fff; color:#111; border-color:#fff; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .list { display:grid; gap:.75rem; }
+    .item {
+      background:var(--surface); border:1px solid var(--line); border-radius:1rem;
+      padding:1rem; display:grid; gap:.35rem;
+    }
+    .item .meta { font-size:.75rem; color:var(--muted); }
+    .item .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem; }
+    .badge {
+      display:inline-block; font-size:.65rem; letter-spacing:.08em; text-transform:uppercase;
+      padding:.2rem .45rem; border-radius:999px; border:1px solid var(--line);
+    }
+    .badge.pub { border-color:rgba(134,239,172,.4); color:#86efac; }
+    .badge.draft { color:var(--muted); }
+    textarea.code { font-family:ui-monospace,monospace; font-size:.8rem; min-height:6rem; }
+    .form-grid { display:grid; gap:.85rem; }
+    @media (min-width:720px) {
+      .form-grid.two { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/admin/dashboard.html"><span class="mark">JR</span><span>Admin · V5</span></a>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">View site</a>
+        <button type="button" class="btn btn-primary" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:1.25rem 0 3rem">
+    <p class="eyebrow">Dashboard</p>
+    <h1 style="font-size:clamp(1.5rem,4vw,2rem);margin:.4rem 0 0">Projects · Research · Resume</h1>
+    <p style="color:var(--muted);margin:.5rem 0 0;max-width:36rem">Post projects directly, publish researched notes, and update portfolio / resume information.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="projects">Projects</button>
+      <button type="button" class="tab" data-tab="research">Research</button>
+      <button type="button" class="tab" data-tab="profile">Profile & resume</button>
+    </div>
+
+    <!-- Projects -->
+    <section class="panel active" id="panel-projects">
+      <div class="form-card" style="margin-bottom:1.25rem">
+        <h2 style="margin:0 0 .85rem;font-size:1.1rem">New / edit project</h2>
+        <form id="project-form" class="form-grid">
+          <input type="hidden" id="p-id">
+          <div class="form-grid two">
+            <div class="field"><label for="p-title">Title</label><input id="p-title" required placeholder="Project name"></div>
+            <div class="field"><label for="p-slug">Slug (optional)</label><input id="p-slug" placeholder="auto-from-title"></div>
+          </div>
+          <div class="form-grid two">
+            <div class="field"><label for="p-tag">Tag line</label><input id="p-tag" placeholder="AI / MCP · Multi-Agent"></div>
+            <div class="field"><label for="p-category">Category</label><input id="p-category" placeholder="AI / MCP"></div>
+          </div>
+          <div class="field"><label for="p-summary">Summary</label><textarea id="p-summary" rows="3" placeholder="Short description"></textarea></div>
+          <div class="field"><label for="p-stack">Stack (comma-separated)</label><input id="p-stack" placeholder="TypeScript, MCP, Workers"></div>
+          <div class="form-grid two">
+            <div class="field"><label for="p-repo">Repo URL</label><input id="p-repo" type="url" placeholder="https://github.com/..."></div>
+            <div class="field"><label for="p-live">Live URL</label><input id="p-live" type="url" placeholder="https://..."></div>
+          </div>
+          <div class="field"><label for="p-body">Details (markdown)</label><textarea id="p-body" class="code" rows="6" placeholder="Problem, solution, outcomes…"></textarea></div>
+          <div class="form-grid two">
+            <div class="field"><label for="p-status">Status</label>
+              <select id="p-status"><option value="draft">Draft</option><option value="published">Published</option></select>
+            </div>
+            <div class="field" style="display:flex;align-items:end;gap:.75rem;padding-bottom:.35rem">
+              <label style="display:flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.9rem">
+                <input type="checkbox" id="p-featured"> Featured
+              </label>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button type="submit" class="btn btn-accent" id="p-save">Save project</button>
+            <button type="button" class="btn btn-ghost" id="p-reset">Clear form</button>
+          </div>
+          <p class="form-status" id="p-status-msg" role="status"></p>
+        </form>
+      </div>
+      <h2 style="font-size:1rem;margin:0 0 .75rem">All projects</h2>
+      <div class="list" id="project-list"></div>
+    </section>
+
+    <!-- Research -->
+    <section class="panel" id="panel-research">
+      <div class="form-card" style="margin-bottom:1.25rem">
+        <h2 style="margin:0 0 .85rem;font-size:1.1rem">Publish research</h2>
+        <form id="research-form" class="form-grid">
+          <input type="hidden" id="r-id">
+          <div class="form-grid two">
+            <div class="field"><label for="r-title">Title</label><input id="r-title" required></div>
+            <div class="field"><label for="r-slug">Slug (optional)</label><input id="r-slug"></div>
+          </div>
+          <div class="field"><label for="r-summary">Summary</label><textarea id="r-summary" rows="2"></textarea></div>
+          <div class="field"><label for="r-tags">Tags (comma-separated)</label><input id="r-tags" placeholder="mcp, cloudflare, hr"></div>
+          <div class="field"><label for="r-body">Body (markdown)</label><textarea id="r-body" class="code" rows="8"></textarea></div>
+          <div class="field"><label for="r-status">Status</label>
+            <select id="r-status"><option value="draft">Draft</option><option value="published">Published</option></select>
+          </div>
+          <div class="hero-actions">
+            <button type="submit" class="btn btn-accent">Save research</button>
+            <button type="button" class="btn btn-ghost" id="r-reset">Clear form</button>
+          </div>
+          <p class="form-status" id="r-status-msg" role="status"></p>
+        </form>
+      </div>
+      <h2 style="font-size:1rem;margin:0 0 .75rem">All research</h2>
+      <div class="list" id="research-list"></div>
+    </section>
+
+    <!-- Profile / resume -->
+    <section class="panel" id="panel-profile">
+      <div class="form-card">
+        <h2 style="margin:0 0 .85rem;font-size:1.1rem">Portfolio & resume information</h2>
+        <p style="color:var(--muted);font-size:.9rem;margin:0 0 1rem">Updates the live profile used by the public API. Skills / experience / education accept JSON arrays.</p>
+        <form id="profile-form" class="form-grid">
+          <div class="form-grid two">
+            <div class="field"><label for="pr-name">Full name</label><input id="pr-name"></div>
+            <div class="field"><label for="pr-email">Email</label><input id="pr-email" type="email"></div>
+          </div>
+          <div class="field"><label for="pr-headline">Headline</label><input id="pr-headline" placeholder="AI Engineer · Full Stack…"></div>
+          <div class="field"><label for="pr-tagline">Tagline / blurb</label><textarea id="pr-tagline" rows="3"></textarea></div>
+          <div class="form-grid two">
+            <div class="field"><label for="pr-location">Location</label><input id="pr-location"></div>
+            <div class="field"><label for="pr-availability">Availability</label><input id="pr-availability"></div>
+          </div>
+          <div class="form-grid two">
+            <div class="field"><label for="pr-phone">Phone</label><input id="pr-phone"></div>
+            <div class="field"><label for="pr-resume">Resume URL (PDF)</label><input id="pr-resume" type="url" placeholder="https://…/resume.pdf"></div>
+          </div>
+          <div class="form-grid two">
+            <div class="field"><label for="pr-website">Website</label><input id="pr-website" type="url"></div>
+            <div class="field"><label for="pr-github">GitHub URL</label><input id="pr-github" type="url"></div>
+          </div>
+          <div class="field"><label for="pr-linkedin">LinkedIn URL</label><input id="pr-linkedin" type="url"></div>
+          <div class="field"><label for="pr-about">About (markdown)</label><textarea id="pr-about" class="code" rows="6"></textarea></div>
+          <div class="field"><label for="pr-skills">Skills JSON array</label><textarea id="pr-skills" class="code" rows="3" placeholder='["TypeScript","Cloudflare","MCP"]'></textarea></div>
+          <div class="field"><label for="pr-experience">Experience JSON array</label><textarea id="pr-experience" class="code" rows="5" placeholder='[{"title":"Role","org":"Company","years":"2024–"}]'></textarea></div>
+          <div class="field"><label for="pr-education">Education JSON array</label><textarea id="pr-education" class="code" rows="3" placeholder='[{"school":"…","credential":"…"}]'></textarea></div>
+          <div class="hero-actions">
+            <button type="submit" class="btn btn-accent">Save profile & resume info</button>
+          </div>
+          <p class="form-status" id="pr-status-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/admin-dashboard.js" defer></script>
+</body>
+</html>
