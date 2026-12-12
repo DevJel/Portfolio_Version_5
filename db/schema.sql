@@ -21,7 +21,6 @@ CREATE TABLE IF NOT EXISTS contact_rate (
   window_start TEXT NOT NULL
 );
 
--- Admin sessions (token hash stored; raw token only in cookie)
 CREATE TABLE IF NOT EXISTS admin_sessions (
   id TEXT PRIMARY KEY,
   token_hash TEXT NOT NULL UNIQUE,
@@ -34,7 +33,6 @@ CREATE TABLE IF NOT EXISTS admin_sessions (
 CREATE INDEX IF NOT EXISTS idx_admin_sessions_hash ON admin_sessions(token_hash);
 CREATE INDEX IF NOT EXISTS idx_admin_sessions_expires ON admin_sessions(expires_at);
 
--- Projects posted from admin dashboard
 CREATE TABLE IF NOT EXISTS projects (
   id TEXT PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
@@ -57,7 +55,6 @@ CREATE TABLE IF NOT EXISTS projects (
 CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
 CREATE INDEX IF NOT EXISTS idx_projects_sort ON projects(sort_order, updated_at DESC);
 
--- Published research / notes from admin
 CREATE TABLE IF NOT EXISTS research (
   id TEXT PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
@@ -73,3 +70,24 @@ CREATE TABLE IF NOT EXISTS research (
 
 CREATE INDEX IF NOT EXISTS idx_research_status ON research(status);
 CREATE INDEX IF NOT EXISTS idx_research_updated ON research(updated_at DESC);
+
+-- Single-row portfolio / resume profile (id = 'main')
+CREATE TABLE IF NOT EXISTS portfolio_profile (
+  id TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL DEFAULT 'Jelvan Ricolcol',
+  headline TEXT NOT NULL DEFAULT '',
+  tagline TEXT NOT NULL DEFAULT '',
+  location TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL DEFAULT '',
+  website TEXT NOT NULL DEFAULT '',
+  github_url TEXT NOT NULL DEFAULT '',
+  linkedin_url TEXT NOT NULL DEFAULT '',
+  about_md TEXT NOT NULL DEFAULT '',
+  skills_json TEXT NOT NULL DEFAULT '[]',
+  experience_json TEXT NOT NULL DEFAULT '[]',
+  education_json TEXT NOT NULL DEFAULT '[]',
+  resume_url TEXT NOT NULL DEFAULT '',
+  availability TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
