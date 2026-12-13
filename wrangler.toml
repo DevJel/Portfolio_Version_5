@@ -1,25 +1,18 @@
 # Portfolio Version 5 — Cloudflare Pages
-# Deploy this repository to the dedicated Pages project:
-#   jelvan-portfolio-v5
-# Keep Portfolio V4 and its custom domain separate.
+# Dedicated V5 project; do not change Portfolio V4 or its domain.
 
 name = "jelvan-portfolio-v5"
 compatibility_date = "2026-12-13"
 pages_build_output_dir = "."
 
-# D1 is required for the current /api/contact and /api/admin Functions.
-# Create the database in the SAME Cloudflare account as the Pages project,
-# apply db/schema.sql remotely, then uncomment and fill the real database ID.
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "portfolio-v5-db"
-# database_id = "REPLACE_WITH_REAL_DATABASE_ID"
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-v5-db"
+database_id = "5c39ce89-6929-4b84-963d-5ac72d9a604b"
 
 [vars]
 CONTACT_TO = "hello@work.jelvan.pro"
 SITE_ORIGIN = "https://jelvan-portfolio-v5.pages.dev"
 
-# Set these as encrypted Pages secrets; never commit values:
-# ADMIN_PASSWORD
-# ADMIN_EMAIL (optional)
+# Configure ADMIN_PASSWORD as an encrypted Pages secret.
+# Configure MAILER only after the dedicated mailer Worker is verified.
