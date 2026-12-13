@@ -44,3 +44,5 @@ npm run validate
 
 
 Cloudflare Pages watches the full repository (all paths are included with `**/*`), so changes to site files, Functions, and deployment configuration can trigger the normal deployment workflow.
+
+Deployment trigger: the README path is explicitly included in the Cloudflare Pages source filter.
