@@ -43,4 +43,4 @@ npm run validate
 **Owner:** DevJel (Jelvan Ricolcol) · **Visibility:** Public
 
 
-Cloudflare Pages watches the full repository (no path filters), so changes to site files, Functions, and deployment configuration can trigger the normal deployment workflow.
+Cloudflare Pages watches the full repository (all paths are included with `**/*`), so changes to site files, Functions, and deployment configuration can trigger the normal deployment workflow.
