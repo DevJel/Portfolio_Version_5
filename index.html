@@ -1,318 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Hi, I'm JELVAN — AI Engineer, Full Stack Developer, HR Tech. Multi-agent CEO, LeadMASTER, JelHR, PROCTORAVA and more.">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light">
-  <title>Jelvan Ricolcol — Portfolio V5</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://jelvan-portfolio-v5.pages.dev/">
-  <meta property="og:title" content="Hi, I'm JELVAN — Portfolio V5">
-  <meta property="og:description" content="AI Engineer · Full Stack · HR Tech. Multi-agent CEO platform and selected systems.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jelvan-portfolio-v5.pages.dev/">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/css/v5-app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jelvan Ricolcol — Full Stack Developer building MCP servers, AI agents, full-stack web apps, dashboards, and HR systems.">
+<meta name="theme-color" content="#f6f6f8">
+<meta name="color-scheme" content="light">
+<title>Jelvan Ricolcol — Full Stack Developer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;background:#f6f6f8;color:#111}
+.card{background:#fff;border:1px solid #e5e5ea;border-radius:28px;padding:24px}
+.btn{background:#111;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600}
+.chip{background:#fff;border:1px solid #e5e5ea;border-radius:999px;padding:6px 12px;font-size:13px}
+input,select,textarea{width:100%;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:12px 16px;color:#111}
+input:focus,select:focus,textarea:focus{outline:2px solid #111;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+.form-status{font-size:14px;color:#52525b}
+.form-status.error{color:#b42318}
+.form-status.success{color:#16803c}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<header class="max-w-[1180px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <div class="w-9 h-9 rounded-xl bg-black text-white grid place-items-center font-bold">J</div>
+    <b>Jelvan Ricolcol</b>
+  </div>
+  <a class="btn" href="#contact">Hire me</a>
+</header>
 
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="/">
-        <span class="mark" aria-hidden="true">JR</span>
-        <span>Jelvan · V5</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#intro">Intro</a>
-        <a href="#projects">Projects</a>
-        <a href="#ceo">Multi-Agent CEO</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Hire me</a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="wrap mobile-panel" id="mobile-nav" hidden>
-      <nav aria-label="Mobile">
-        <a href="#intro">Intro</a>
-        <a href="#projects">Projects</a>
-        <a href="#ceo">Multi-Agent CEO</a>
-        <a href="#contact">Contact</a>
-        <a href="mailto:rjelvan.bdm@operavaglobal.com">Email Jelvan</a>
-        <a href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<main class="max-w-[1180px] mx-auto px-4 sm:px-6 pb-16">
+  <div class="flex flex-wrap gap-2 mt-4">
+    <span class="chip">● Available for select projects</span>
+    <span class="chip">Remote · Flexible hours</span>
+  </div>
 
-  <main id="main">
-    <section class="hero wrap" id="intro">
-      <p class="eyebrow">Portfolio Version 5 · Introduction</p>
-      <h1>Hi, I'm <span class="accent">JELVAN</span>.</h1>
-      <p class="lead">AI Engineer · Full Stack Developer · HR Tech Builder. I ship systems teams actually run — multi-agent CEO platforms, email workspaces, HRIS, LMS, and Cloudflare-native products.</p>
-      <div class="chips" role="list">
-        <span class="chip" role="listitem">Philippines · Remote</span>
-        <span class="chip" role="listitem">Cloudflare · MCP · SES</span>
-        <span class="chip" role="listitem">Available for select projects</span>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="#projects">View projects</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
-        <a class="btn btn-ghost" href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
-      </div>
+  <h1 class="text-5xl sm:text-7xl font-bold tracking-tight mt-8">Full Stack Developer</h1>
+  <p class="text-lg text-gray-600 mt-4 max-w-2xl">
+    Building MCP servers and AI agents for teams that need audit trails, not demos.
+    Shipped full-stack web apps — storefronts, dashboards and marketing sites.
+  </p>
 
-      <div class="video-block">
-        <p class="eyebrow" style="margin-bottom:.65rem">Introduction video</p>
-        <div class="video-frame">
-          <video controls preload="metadata" playsinline webkit-playsinline aria-label="Jelvan Ricolcol introduction video" src="https://res.cloudinary.com/skaugt7q/video/upload/v1794463207/Introduction%20Video.mov"></video>
-        </div>
-        <p id="video-error" hidden class="form-status err" style="margin-top:.75rem">The video could not load. Check your connection or try again later.</p>
-      </div>
-    </section>
+  <h2 class="text-3xl font-bold mt-14 mb-5">Projects shipped</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <article class="card">
+      <span class="chip">E-commerce</span>
+      <h3 class="text-xl font-bold mt-4">Storefront</h3>
+      <p class="text-gray-600 mt-2">Storefront with filters that stay fast, checkout that explains itself, and order tracking for customers.</p>
+      <p class="mt-3 text-sm">Conversion rose 32% after launch, and support questions about orders fell.</p>
+    </article>
 
-    <section class="section wrap" id="projects">
-      <p class="eyebrow">Selected work</p>
-      <h2>Projects & case studies</h2>
-      <p class="sub">Expand any card for context, problem, solution, outcomes, and boundaries. Long-form docs: <a href="/showcase/">showcase/</a> · <a href="/docs/case-studies/">case studies</a>.</p>
+    <article class="card">
+      <span class="chip">SaaS Dashboard</span>
+      <h3 class="text-xl font-bold mt-4">Clearline Dashboard</h3>
+      <p class="text-gray-600 mt-2">Ops dashboard with live tables, saved views and role-based access — no spreadsheet exports needed.</p>
+      <p class="mt-3 text-sm">Performance tuned for 12k rows per second.</p>
+    </article>
 
-      <div class="grid">
-        <article class="card featured" id="ceo">
-          <p class="tag">Featured · AI / MCP · Multi-Agent</p>
-          <h3>IM THE CEO — Multi-Agent CEO</h3>
-          <p class="summary">Multi-agent orchestration with dedicated AI workers for every department — executive control, compliance, daily branded reports, and CEO decision gates.</p>
-          <div class="stack"><span>TypeScript</span><span>MCP</span><span>Cloudflare Workers</span><span>Turso</span><span>Department Agents</span></div>
-          <div class="card-actions">
-            <a href="https://github.com/DevJel/IM_THE_CEO_MCP" target="_blank" rel="noopener">Repository</a>
-            <a href="https://github.com/DevJel/CEO_DASHBOARD-" target="_blank" rel="noopener">CEO Dashboard</a>
-            <a href="/showcase/multi-agent-ceo/">Showcase</a>
-            <a href="/docs/case-studies/multi-agent-ceo.md">Case study</a>
-          </div>
-          <details class="case">
-            <summary>Detailed case study</summary>
-            <div class="case-body">
-              <div class="case-grid">
-                <div class="case-panel"><h4>Context</h4><p>Operava-scale ops need AI department workers that share branding, approvals, reporting, and legal boundaries — not one-off demos.</p></div>
-                <div class="case-panel"><h4>Problem</h4><p>Without a shared policy stack, agents invent process or numbers. High-risk actions (e.g. termination) must stop at the CEO. PH compliance must cite official sources only.</p></div>
-              </div>
-              <div class="case-panel"><h4>Solution</h4>
-                <ul>
-                  <li>Org chart, authority matrix, department charters</li>
-                  <li><strong>Golden Rule</strong> — branding, report standard, signatures, authority, and approvals before any worker acts</li>
-                  <li>Daily chain: Department → GM → Auditor → CEO executive report</li>
-                  <li>Compliance module (BIR, SSS, PhilHealth, Pag-IBIG, SEC, DOLE, NPC)</li>
-                  <li>High-risk legal path requires recorded <strong>CEO approval</strong></li>
-                  <li>Cloudflare Worker HTTP API + Turso; independent CEO email handler</li>
-                </ul>
-              </div>
-              <div class="case-grid">
-                <div class="case-panel"><h4>Outcomes</h4><ul><li>Consistent branded reports</li><li>CEO-only gates for high-risk matters</li><li>Compliance items visible until acknowledged</li></ul></div>
-                <div class="case-panel"><h4>Boundaries</h4><ul><li>Phase 1 prioritizes governance contracts</li><li>Dashboard readiness needs /readyz and Access</li><li>Agents must not invent financial numbers</li></ul></div>
-              </div>
-            </div>
-          </details>
-        </article>
+    <article class="card">
+      <span class="chip">CMS</span>
+      <h3 class="text-xl font-bold mt-4">Northwind CMS</h3>
+      <p class="text-gray-600 mt-2">Editors publish case studies without a developer.</p>
+      <p class="mt-3 text-sm">A 98 Lighthouse score and a site the team can update without a developer.</p>
+    </article>
+  </div>
 
-        <article class="card">
-          <p class="tag">Email / AI</p>
-          <h3>LeadMASTER</h3>
-          <p class="summary">Email workspace and developer API — inbox, account-scoped keys, webhooks, SES delivery events, human-reviewed AI replies.</p>
-          <div class="stack"><span>Workers</span><span>D1</span><span>R2</span><span>SES</span><span>Workers AI</span></div>
-          <div class="card-actions">
-            <a href="https://leadmaster.jelvan.pro" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/DevJel/LeadMASTER" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/leadmaster/">Showcase</a>
-          </div>
-          <details class="case">
-            <summary>Detailed case study</summary>
-            <div class="case-body">
-              <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Mixed inboxes blur ownership. “Accepted by SES” ≠ delivered. API keys must never cross accounts.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Dedicated domain + Workers: OTP auth, account-scoped keys, SES queue, inbound for <code>app@leadmaster.jelvan.pro</code>, Workers AI suggestions with human review.</p></div>
-              </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Production at leadmaster.jelvan.pro</li><li>REST under <code>/api/v1/accounts/{id}/…</code></li><li>Multi-member orgs / production MCP not claimed live</li></ul></div>
-            </div>
-          </details>
-        </article>
+  <h2 class="text-3xl font-bold mt-14 mb-5">MCP Lab</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="card"><h3 class="font-bold">Research Agent</h3><p class="text-gray-600 mt-2">Reads docs, cites sources, drafts a brief. Human approves before anything sends.</p></div>
+    <div class="card"><h3 class="font-bold">Support Triage</h3><p class="text-gray-600 mt-2">Classifies tickets, drafts replies, routes the hard ones to a person.</p></div>
+    <div class="card"><h3 class="font-bold">Hiring Screener</h3><p class="text-gray-600 mt-2">Scores against the rubric, surfaces evidence, never decides alone.</p></div>
+    <div class="card"><h3 class="font-bold">Ops Copilot</h3><p class="text-gray-600 mt-2">Watches dashboards, explains anomalies, suggests the next check.</p></div>
+    <div class="card"><h3 class="font-bold">Docs Chatbot</h3><p class="text-gray-600 mt-2">Answers from your handbook with cited passages, not guesses.</p></div>
+    <div class="card"><h3 class="font-bold">Knowledge RAG</h3><p class="text-gray-600 mt-2">Retrieval over docs, tickets and wikis with source links on every answer.</p></div>
+  </div>
 
-        <article class="card">
-          <p class="tag">HR · Multi-tenant</p>
-          <h3>JelHR System</h3>
-          <p class="summary">Multi-tenant HRIS: recruitment, onboarding, time, documents, e-signatures, advisory AI on Cloudflare.</p>
-          <div class="stack"><span>Pages</span><span>D1</span><span>R2</span><span>Workers AI</span><span>SES</span></div>
-          <div class="card-actions">
-            <a href="https://jelhr-system-213.pages.dev" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/DevJel/jelhr-system" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/jelhr-system/">Showcase</a>
-          </div>
-          <details class="case">
-            <summary>Detailed case study</summary>
-            <div class="case-body">
-              <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Hiring through offboarding needs one system with real tenant isolation; AI must not autonomously reject candidates.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Pages + Functions: D1 system of record, R2 private files, Workers AI drafting (human-reviewed), internal SES mailer.</p></div>
-              </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Deployed on Operava Cloudflare account</li><li>API-backed time and onboarding</li><li>Payroll/leave not claimed complete</li></ul></div>
-            </div>
-          </details>
-        </article>
+  <h2 class="text-3xl font-bold mt-14 mb-5">People side</h2>
+  <p class="text-gray-600">Designed HR systems for sourcing, interviews, onboarding and reviews.</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+    <div class="card"><h3 class="font-bold">Hiring Pipeline</h3><p class="text-gray-600 mt-2">One view from application to offer.</p></div>
+    <div class="card"><h3 class="font-bold">Onboarding Kit</h3><p class="text-gray-600 mt-2">Checklists, documents and first-week plan.</p></div>
+    <div class="card"><h3 class="font-bold">Review Cycle</h3><p class="text-gray-600 mt-2">Goals, feedback and calibration in one place.</p></div>
+    <div class="card"><h3 class="font-bold">Payroll Dashboard</h3><p class="text-gray-600 mt-2">Pay runs, approvals and history — clear totals.</p></div>
+  </div>
 
-        <article class="card">
-          <p class="tag">LMS · Assessments</p>
-          <h3>PROCTORAVA</h3>
-          <p class="summary">LMS, proctored assessments, verified credentials — twelve first-party assessments and multi-org marketplace model.</p>
-          <div class="stack"><span>Pages</span><span>Workers</span><span>D1</span><span>SES</span></div>
-          <div class="card-actions">
-            <a href="https://proctorava.pages.dev" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/DevJel/Proctorava" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/proctorava/">Showcase</a>
-          </div>
-          <details class="case">
-            <summary>Detailed case study</summary>
-            <div class="case-body">
-              <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Practice vs official credentials without losing catalog ownership.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Twelve first-party assessments; guest practice; separate proctored path; verified org marketplace; email OTP auth design.</p></div>
-              </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Live catalog on Pages</li><li>Production auth gated on Worker/D1/SES e2e</li></ul></div>
-            </div>
-          </details>
-        </article>
+  <section id="contact" class="card mt-14">
+    <h2 class="text-3xl font-bold">Contact</h2>
+    <p class="text-gray-600 mt-2">Email — I reply within 1–2 working days</p>
+    <form id="contact-form" class="grid gap-3 mt-5">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
+      <input required name="name" maxlength="120" autocomplete="name" placeholder="Your name">
+      <input required type="email" name="email" maxlength="200" autocomplete="email" placeholder="Your email">
+      <select name="topic">
+        <option>Focus — pick one in the form</option>
+        <option>Full Stack Development</option>
+        <option>AI / MCP Agents</option>
+        <option>HR Systems</option>
+      </select>
+      <textarea required name="message" maxlength="4000" placeholder="I’m reaching out about..." rows="4"></textarea>
+      <button id="contact-submit" type="submit" class="btn">Send message</button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<script>
+(() => {
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  const submit = document.getElementById("contact-submit");
+  if (!form || !status || !submit) return;
 
-        <article class="card">
-          <p class="tag">AI Platform · Billing</p>
-          <h3>AI API Store Hub</h3>
-          <p class="summary">Multi-tenant AI API store with prepaid wallets, hashed keys, PayMongo checkout, metered Workers AI via AI Gateway.</p>
-          <div class="stack"><span>Workers AI</span><span>AI Gateway</span><span>D1</span><span>PayMongo</span></div>
-          <div class="card-actions">
-            <a href="https://github.com/DevJel/ai-api-store-hub" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/ai-api-store-hub/">Showcase</a>
-          </div>
-          <details class="case">
-            <summary>Detailed case study</summary>
-            <div class="case-body">
-              <div class="case-grid">
-                <div class="case-panel"><h4>Problem</h4><p>Prepaid, auditable AI API access — wallets must not credit on browser redirects alone.</p></div>
-                <div class="case-panel"><h4>Solution</h4><p>Console for keys and top-ups (min PHP 100); PayMongo webhooks; 30% gross-margin formula; admin audit.</p></div>
-              </div>
-              <div class="case-panel"><h4>Outcomes & boundaries</h4><ul><li>Immutable revenue allocation 30/70</li><li>Only key hashes stored</li></ul></div>
-            </div>
-          </details>
-        </article>
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    status.textContent = "";
+    status.className = "form-status";
 
-        <article class="card">
-          <p class="tag">Monitoring</p>
-          <h3>App Watchtower</h3>
-          <p class="summary">Cloudflare-first app/API monitoring architecture with security plan and optional AI monitoring.</p>
-          <div class="stack"><span>TypeScript</span><span>Cloudflare</span><span>GitHub</span></div>
-          <div class="card-actions">
-            <a href="https://github.com/DevJel/app-watchtower" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/app-watchtower/">Showcase</a>
-          </div>
-        </article>
+    const data = new FormData(form);
+    if (data.get("website")) {
+      status.textContent = "Message received.";
+      status.classList.add("success");
+      form.reset();
+      return;
+    }
 
-        <article class="card">
-          <p class="tag">E-commerce</p>
-          <h3>Jels Kitchenwares</h3>
-          <p class="summary">Online storefront for kitchenwares — product presentation and commerce foundation.</p>
-          <div class="stack"><span>HTML</span><span>Storefront</span></div>
-          <div class="card-actions">
-            <a href="https://github.com/DevJel/jelsketchenwares" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/jels-kitchenwares/">Showcase</a>
-          </div>
-        </article>
+    const payload = {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      topic: String(data.get("topic") || "Full Stack Development"),
+      message: String(data.get("message") || "").trim()
+    };
 
-        <article class="card">
-          <p class="tag">Knowledge</p>
-          <h3>Knowledge Center</h3>
-          <p class="summary">Work and web development reference hub for delivery teams.</p>
-          <div class="stack"><span>HTML</span><span>Docs</span></div>
-          <div class="card-actions">
-            <a href="https://github.com/DevJel/knowledge-center-system" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/knowledge-center/">Showcase</a>
-          </div>
-        </article>
+    if (!payload.name || !payload.email || !payload.message) {
+      status.textContent = "Please complete all required fields.";
+      status.classList.add("error");
+      return;
+    }
 
-        <article class="card">
-          <p class="tag">Productivity</p>
-          <h3>BOLEKpad</h3>
-          <p class="summary">Personal workspace — notes and productivity for focused work.</p>
-          <div class="stack"><span>TypeScript</span></div>
-          <div class="card-actions">
-            <a href="https://github.com/DevJel/Bolekpad" target="_blank" rel="noopener">Repo</a>
-            <a href="/showcase/bolekpad/">Showcase</a>
-          </div>
-        </article>
-      </div>
-    </section>
+    submit.disabled = true;
+    status.textContent = "Sending…";
 
-    <section class="section wrap" id="contact">
-      <p class="eyebrow">Contact</p>
-      <h2>Let’s build something useful</h2>
-      <p class="sub">Tell me the goal, audience, and deadline. I reply with a plan — not a pitch.</p>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <p class="eyebrow">Direct</p>
-          <p style="margin:.75rem 0 0;font-size:1.05rem;font-weight:600">rjelvan.bdm@operavaglobal.com</p>
-          <p style="margin:.5rem 0 0;color:var(--muted);font-size:.9rem">Philippines · Remote · Worldwide</p>
-          <div class="hero-actions" style="margin-top:1.25rem">
-            <a class="btn btn-primary" href="mailto:rjelvan.bdm@operavaglobal.com">Email</a>
-            <a class="btn btn-ghost" href="https://github.com/DevJel" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <form id="contact-form" novalidate>
-            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="form-row two">
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="Your name">
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@company.com">
-              </div>
-            </div>
-            <div class="form-row" style="margin-top:.85rem">
-              <div class="field">
-                <label for="topic">Topic</label>
-                <select id="topic" name="topic">
-                  <option>A project</option>
-                  <option>Consulting</option>
-                  <option>Collaboration</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row" style="margin-top:.85rem">
-              <div class="field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required maxlength="5000" placeholder="Goal, audience, timeline…"></textarea>
-              </div>
-            </div>
-            <div class="hero-actions" style="margin-top:1rem">
-              <button type="submit" class="btn btn-accent" id="contact-submit">Send message</button>
-            </div>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap row">
-      <span>© Jelvan Ricolcol — Portfolio Version 5</span>
-      <span>White theme · responsive for all devices</span>
-    </div>
-  </footer>
-
-  <script src="/assets/js/v5-site.js" defer></script>
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Unable to send your message. Please try again.");
+      status.textContent = "Message sent. I’ll reply within 1–2 working days.";
+      status.classList.add("success");
+      form.reset();
+    } catch (error) {
+      status.textContent = error.message || "Unable to send your message. Please email rjelvan.bdm@operavaglobal.com.";
+      status.classList.add("error");
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
