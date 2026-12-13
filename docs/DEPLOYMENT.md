@@ -1,225 +1,128 @@
-# Deployment steps — Portfolio Version 5
+# Portfolio V5 — Cloudflare deployment runbook
 
-Deploy **in the same Cloudflare account** as Portfolio V4. Do **not** replace the V4 project.
+This runbook deploys **only** `DevJel/Portfolio_Version_5` to the dedicated Cloudflare Pages project `jelvan-portfolio-v5`.
 
-| | V4 (keep) | V5 (this repo) |
-|--|-----------|----------------|
-| **Pages project** | `jelvan-portfolio-introduction` | `jelvan-portfolio-v5` |
-| **GitHub repo** | `DevJel/Portfolio_Version_4.0` | `DevJel/Portfolio_Version_5` |
-| **Branch** | `main` | `main` |
-| **Build** | none · output `/` | none · output `/` |
-| **Public URL** | https://jelvan-portfolio-introduction.pages.dev/ | https://jelvan-portfolio-v5.pages.dev/ |
-| **Admin** | — | `/admin/` |
+Do not connect this repository to the V4 Pages project, replace V4, or move the V4 custom domain. The V5 target account must be explicitly verified before creating or changing resources.
 
-Related: [ADMIN.md](./ADMIN.md) · [COMPLETE.md](./COMPLETE.md)
+## Target configuration
 
----
+| Setting | Value |
+|---|---|
+| GitHub repository | `DevJel/Portfolio_Version_5` |
+| Production branch | `main` |
+| Pages project | `jelvan-portfolio-v5` |
+| Framework preset | None |
+| Build command | Empty |
+| Build output directory | `.` (repository root) |
+| Functions | Cloudflare Pages Functions in `functions/` |
+| Public URL | `https://jelvan-portfolio-v5.pages.dev/` |
 
-## Prerequisites
+## 1. Verify the Cloudflare account before making changes
 
-- Cloudflare account that already has **jelvan-portfolio-introduction**
-- GitHub access to **DevJel/Portfolio_Version_5**
-- Node.js 18+ (for CLI / Wrangler)
-- Optional: `npx wrangler` logged into that same account
+1. Open Cloudflare Dashboard → account switcher.
+2. Select the specifically approved account for V5.
+3. Verify its account ID against the deployment owner’s instruction.
+4. Do not substitute another account if the requested account is unavailable.
+5. Confirm that the account has access to the GitHub repository through the Cloudflare Pages Git integration.
 
----
+A successful GitHub authorization is not proof that the correct Cloudflare account is selected. Confirm both account ID and repository authorization.
 
-## Step 1 — Create the Pages project (Git-connected)
+## 2. Create or repair the Pages project
 
-1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Confirm you are in the **same account** as `jelvan-portfolio-introduction`.
-3. Go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-4. Authorize GitHub if needed → select **`DevJel/Portfolio_Version_5`**.
-5. Configure the project:
+In Workers & Pages:
 
-   | Setting | Value |
-   |---------|--------|
-   | Project name | `jelvan-portfolio-v5` |
-   | Production branch | `main` |
-   | Framework preset | **None** |
-   | Build command | *(leave empty)* |
-   | Build output directory | `/` (repo root) |
+1. Open the existing `jelvan-portfolio-v5` project, or create it if it does not exist in the approved account.
+2. Connect GitHub repository `DevJel/Portfolio_Version_5`.
+3. Set production branch to `main`.
+4. Use framework preset **None**.
+5. Leave build command empty.
+6. Set output directory to `.`.
+7. Save and deploy.
 
-6. Click **Save and Deploy**.
-7. Wait until the production deployment is **Success**.
-8. Open: **https://jelvan-portfolio-v5.pages.dev/**
+Do not create a second project with a similar name. If a project already exists, inspect its Git source and settings before changing it.
 
-Static site (homepage, showcase, case studies) works at this point. Contact persistence and admin need Steps 2–4.
+## 3. Configure D1 for Pages Functions
 
----
+The current contact and admin Functions use the Cloudflare D1 API (`env.DB.prepare(...)`). The schema is SQLite/D1 SQL; it is **not a configured Turso connection**. The optional `@libsql/client` package does not automatically connect the Pages Functions to Turso.
 
-## Step 2 — Create D1 database
-
-In a terminal (same Cloudflare account):
+Create the database in the same approved Cloudflare account:
 
 ```bash
 npx wrangler login
 npx wrangler d1 create portfolio-v5-db
 ```
 
-Copy the printed **`database_id`**.
-
-Apply the schema (contact + admin sessions + projects + research + profile):
+Copy the actual database ID from the result. Apply the schema remotely:
 
 ```bash
-cd Portfolio_Version_5   # or clone the repo first
-npx wrangler d1 execute portfolio-v5-db --remote --file=./db/schema.sql
+npm run db:migrate
 ```
 
-### Bind D1 to the Pages project
-
-**Dashboard path:**
-
-1. **Workers & Pages** → **jelvan-portfolio-v5** → **Settings** → **Bindings** (or Functions → D1).
-2. Add binding:
-   - **Variable name:** `DB`
-   - **D1 database:** `portfolio-v5-db`
-3. Save → trigger a new deployment if Cloudflare does not auto-redeploy.
-
-**Optional — `wrangler.toml`:** uncomment and set:
+Then add the D1 binding to `wrangler.toml` using the real ID:
 
 ```toml
 [[d1_databases]]
 binding = "DB"
 database_name = "portfolio-v5-db"
-database_id = "PASTE_DATABASE_ID_HERE"
+database_id = "PASTE_REAL_DATABASE_ID"
 ```
 
-Commit only after the real ID is filled (or keep it local).
+Save, commit, and redeploy. Alternatively, configure the binding in Pages → Settings → Functions → D1 database bindings with variable name `DB`.
 
----
+Do not declare admin/contact functionality production-ready until the binding exists and a real insert/read test succeeds. If the architecture is later migrated to Turso, update the Functions to use a supported remote libSQL client and secrets; do not merely rename the D1 binding.
 
-## Step 3 — Environment variables
+## 4. Configure runtime variables and secrets
 
-**Workers & Pages** → **jelvan-portfolio-v5** → **Settings** → **Environment variables** (Production):
+Set production variables in Pages → Settings → Variables and Secrets:
 
-| Name | Example | Required |
-|------|---------|----------|
-| `SITE_ORIGIN` | `https://jelvan-portfolio-v5.pages.dev` | Recommended |
-| `CONTACT_TO` | `hello@work.jelvan.pro` | Contact form |
+| Name | Type | Value |
+|---|---|---|
+| `SITE_ORIGIN` | Plain text | `https://jelvan-portfolio-v5.pages.dev` |
+| `CONTACT_TO` | Plain text | `hello@work.jelvan.pro` |
+| `ADMIN_PASSWORD` | Secret | Set a strong unique password |
+| `ADMIN_EMAIL` | Optional | Admin login email |
 
-Redeploy after changing vars if the UI requires it.
+Never put secret values in GitHub, `wrangler.toml`, build logs, or public documentation. The optional `MAILER` service binding is not configured by this runbook; without it, the contact API can store a message but will not send an email notification.
 
----
+## 5. GitHub checks and deployment flow
 
-## Step 4 — Admin secrets (login dashboard)
+The repository validation workflow runs on pushes and pull requests. A green check validates required files and project structure; it does not prove Cloudflare deployed the same commit.
 
-Admin lives at **`/admin/`**. It needs secrets (never commit these):
+Recommended release flow:
 
-| Secret | Purpose |
-|--------|---------|
-| `ADMIN_PASSWORD` | **Required** — dashboard password |
-| `ADMIN_EMAIL` | Optional — if set, login email must match |
+1. Work on a feature branch.
+2. Open a pull request to `main`.
+3. Require the validation workflow to pass.
+4. Merge to `main`.
+5. In Cloudflare Pages → Deployments, confirm the production deployment references the merged commit SHA.
+6. Open the Pages URL and test homepage, assets, showcase, contact API, and admin routes.
 
-**CLI:**
+Manual deployment from the repository root:
 
 ```bash
-npx wrangler pages secret put ADMIN_PASSWORD --project-name jelvan-portfolio-v5
-npx wrangler pages secret put ADMIN_EMAIL --project-name jelvan-portfolio-v5
+npm ci
+npm run validate
+npx wrangler pages deploy . --project-name jelvan-portfolio-v5
 ```
 
-**Dashboard:** Settings → Variables → add as **encrypted** secrets.
+Use manual deployment only when authenticated to the approved Cloudflare account.
 
-Then open:
+## 6. Smoke tests
 
-1. https://jelvan-portfolio-v5.pages.dev/admin/
-2. Sign in → **Projects** / **Research** / **Profile & resume**
+- `/` returns HTTP 200 and loads CSS/JS.
+- `/showcase/` and `/docs/case-studies/` are reachable.
+- `/robots.txt` points to the V5 sitemap.
+- `/sitemap.xml` contains only V5 canonical URLs.
+- `POST /api/contact` rejects invalid input and silently handles the honeypot.
+- With D1 bound, a valid contact message is stored and rate limiting is enforced.
+- `GET /api/public/content` returns published content.
+- `/admin/` is not considered operational until D1 and `ADMIN_PASSWORD` are configured.
+- Login, session validation, logout, and CRUD operations are tested before declaring admin production-ready.
 
-Details: [ADMIN.md](./ADMIN.md)
+## 7. Rollback
 
----
+Use Pages → Deployments → select a previous successful production deployment → rollback/promote. Do not force-push or rewrite Git history as a production rollback.
 
-## Step 5 — CLI-only deploy (alternative to Step 1)
+## 8. Current architecture boundary
 
-If you prefer not to use Git integration:
-
-```bash
-git clone https://github.com/DevJel/Portfolio_Version_5.git
-cd Portfolio_Version_5
-npm install
-npx wrangler login          # same account as V4
-npm run deploy              # wrangler pages deploy . --project-name jelvan-portfolio-v5
-```
-
-First run may create the Pages project under the logged-in account. Still complete Steps 2–4 for D1 and admin.
-
----
-
-## Step 6 — Custom domain (optional)
-
-1. **jelvan-portfolio-v5** → **Custom domains** → Add e.g. `portfolio.jelvan.pro`.
-2. Follow DNS instructions in the same Cloudflare zone.
-3. Set `SITE_ORIGIN` to `https://portfolio.jelvan.pro`.
-4. Update `sitemap.xml` / canonical URLs if you use a custom domain long-term.
-
-Leave V4 on `jelvan-portfolio-introduction.pages.dev` (or its own domain).
-
----
-
-## Step 7 — Verify release checklist
-
-- [ ] Pages production deployment status = **Success** for latest `main` commit SHA
-- [ ] Homepage loads: **Hi, I'm JELVAN.** + intro video
-- [ ] Projects section and case-study expand work on mobile and desktop
-- [ ] `/showcase/` and `/docs/case-studies/` reachable
-- [ ] `POST /api/contact` returns JSON (with D1: message stored)
-- [ ] `/admin/` login works with `ADMIN_PASSWORD`
-- [ ] Dashboard can create a **draft** project and **publish** research
-- [ ] Profile save updates via `GET /api/public/content`
-- [ ] 404 page uses dark theme
-
-**Note:** A green GitHub push alone does not prove Cloudflare deployed that commit. Confirm the **deployment SHA** in the Pages dashboard.
-
----
-
-## Optional — contact email (MAILER)
-
-Same pattern as V4 mailer, in this account only:
-
-1. Deploy a Worker e.g. `jelvan-portfolio-v5-mailer` with SES secrets.
-2. Pages → **jelvan-portfolio-v5** → service binding:
-   - Name: `MAILER`
-   - Service: `jelvan-portfolio-v5-mailer`
-
-Without MAILER, contact still validates and can store in D1; email send is skipped.
-
----
-
-## Local preview
-
-```bash
-npm install
-npm run dev          # static site :8080
-npm run pages:dev    # Pages + Functions :8788 (needs wrangler + local D1 if testing admin)
-```
-
-Admin and contact APIs need Functions (`pages:dev`) and a local/remote D1 binding to fully test.
-
----
-
-## Rollback
-
-**Workers & Pages** → **jelvan-portfolio-v5** → **Deployments** → promote a previous successful deployment.  
-Do not rewrite Git history only to roll back production.
-
----
-
-## Quick command summary
-
-```bash
-# Login (same account as V4)
-npx wrangler login
-
-# Database
-npx wrangler d1 create portfolio-v5-db
-npx wrangler d1 execute portfolio-v5-db --remote --file=./db/schema.sql
-
-# Secrets
-npx wrangler pages secret put ADMIN_PASSWORD --project-name jelvan-portfolio-v5
-npx wrangler pages secret put ADMIN_EMAIL --project-name jelvan-portfolio-v5
-
-# Deploy from repo root
-npm run deploy
-```
-
-After Git is connected, every push to **`main`** triggers a new production deploy automatically.
+The static portfolio can deploy without D1. Dynamic contact persistence and the admin dashboard require D1 because the current Functions call `env.DB.prepare`. Email notification additionally requires a configured `MAILER` service binding. Keep these readiness states separate in release notes and health checks.
