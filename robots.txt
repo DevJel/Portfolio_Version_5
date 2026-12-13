@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://portfolio.jelvan.pro/sitemap.xml
+
+Sitemap: https://jelvan-portfolio-v5.pages.dev/sitemap.xml

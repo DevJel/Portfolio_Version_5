@@ -1,25 +1,25 @@
 # Portfolio Version 5 — Cloudflare Pages
-# Same account as V4 project: jelvan-portfolio-introduction
-#
-# V5 Pages project: jelvan-portfolio-v5
-# Admin: /admin/  (requires D1 + ADMIN_PASSWORD secret)
+# Deploy this repository to the dedicated Pages project:
+#   jelvan-portfolio-v5
+# Keep Portfolio V4 and its custom domain separate.
 
 name = "jelvan-portfolio-v5"
-compatibility_date = "2024-11-01"
+compatibility_date = "2026-12-13"
 pages_build_output_dir = "."
 
-# Required for admin dashboard + contact persistence:
-#   npx wrangler d1 create portfolio-v5-db
-#   npx wrangler d1 execute portfolio-v5-db --remote --file=./db/schema.sql
+# D1 is required for the current /api/contact and /api/admin Functions.
+# Create the database in the SAME Cloudflare account as the Pages project,
+# apply db/schema.sql remotely, then uncomment and fill the real database ID.
+#
 # [[d1_databases]]
 # binding = "DB"
 # database_name = "portfolio-v5-db"
-# database_id = "REPLACE_WITH_D1_DATABASE_ID"
-
-# Secrets (set in dashboard or CLI — never commit):
-#   ADMIN_PASSWORD   — required for /admin login
-#   ADMIN_EMAIL      — optional; if set, login email must match
+# database_id = "REPLACE_WITH_REAL_DATABASE_ID"
 
 [vars]
 CONTACT_TO = "hello@work.jelvan.pro"
 SITE_ORIGIN = "https://jelvan-portfolio-v5.pages.dev"
+
+# Set these as encrypted Pages secrets; never commit values:
+# ADMIN_PASSWORD
+# ADMIN_EMAIL (optional)

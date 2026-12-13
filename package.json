@@ -2,13 +2,13 @@
   "name": "portfolio-version-5",
   "version": "5.0.0",
   "private": true,
-  "description": "Jelvan Ric Portfolio V5 — glass folder UI, Cloudflare Pages, Workers, Turso",
+  "description": "Jelvan Ricolcol Portfolio V5 — static site and Cloudflare Pages Functions",
   "type": "module",
   "scripts": {
-    "dev": "npx serve . -p 8080",
+    "dev": "serve . -p 8080",
     "pages:dev": "wrangler pages dev . --port 8788",
     "deploy": "wrangler pages deploy . --project-name jelvan-portfolio-v5",
-    "db:migrate": "wrangler d1 execute portfolio-v5-db --file=./db/schema.sql",
+    "db:migrate": "wrangler d1 execute portfolio-v5-db --remote --file=./db/schema.sql",
     "db:migrate:local": "wrangler d1 execute portfolio-v5-db --local --file=./db/schema.sql",
     "validate": "node scripts/validate-site.mjs"
   },
